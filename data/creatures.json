@@ -1,0 +1,89 @@
+{
+  "sites": {},
+  "creatures": [
+    {
+      "id": "smalltooth-cookiecutter-shark",
+      "status": "found",
+      "name": "Smalltooth cookiecutter shark",
+      "scientific_name": "Isistius brasiliensis",
+      "family": "Dalatiidae",
+      "rarity": null,
+      "card": "cards/cookiecutter-shark.png",
+      "description": "A small shark, up to 56 cm long, found down to 3,700 m. It spends the day below 1,000 m and rises to the surface at night. Its glowing belly draws in whales, sharks and fish, and it bites round plugs out of them.",
+      "facts": [
+        { "label": "Max length", "value": "56 cm" },
+        { "label": "Deepest", "value": "3,700 m" }
+      ],
+      "sources": ["FishBase species summary 696", "Florida Museum species profile"],
+      "sighting": { "site": null, "depth": null, "date": null, "method": "BRUV" },
+      "episode": { "title": "Upcoming episode", "url": null },
+      "inat_observation": null
+    },
+    {
+      "id": "sixgill-shark",
+      "status": "found",
+      "name": "Sixgill shark",
+      "scientific_name": null,
+      "family": "Hexanchidae",
+      "rarity": null,
+      "card": null,
+      "description": null,
+      "facts": [],
+      "sources": [],
+      "sighting": { "site": null, "depth": null, "date": null, "method": "BRUV" },
+      "episode": { "title": "Upcoming episode", "url": null },
+      "inat_observation": null
+    },
+    {
+      "id": "whitetail-chimaera",
+      "status": "found",
+      "name": "Whitetail chimaera",
+      "scientific_name": null,
+      "family": null,
+      "rarity": null,
+      "card": null,
+      "description": null,
+      "facts": [],
+      "sources": [],
+      "sighting": { "site": null, "depth": null, "date": null, "method": "BRUV" },
+      "episode": { "title": "Upcoming episode", "url": null },
+      "inat_observation": null
+    },
+    {
+      "id": "western-longnose-spurdog",
+      "status": "found",
+      "name": "Western longnose spurdog",
+      "scientific_name": "Squalus nasutus",
+      "family": "Squalidae",
+      "rarity": null,
+      "card": null,
+      "description": "A little-known deepwater dogfish of Western Australia, Indonesia and the Philippines, living on the continental slope. Unlike most spurdogs, which school, it appears to live alone.",
+      "facts": [
+        { "label": "Depth", "value": "300 to 510 m" },
+        { "label": "Length", "value": "At least 55 cm" }
+      ],
+      "sources": ["FRDC Shark Report Card 2023: Squalus nasutus", "Fishes of Australia: Squalus nasutus"],
+      "sighting": { "site": null, "depth": null, "date": null, "method": "BRUV" },
+      "episode": { "title": "Upcoming episode", "url": null },
+      "inat_observation": null
+    },
+    {
+      "id": "western-highfin-spurdog",
+      "status": "found",
+      "name": "Western highfin spurdog",
+      "scientific_name": "Squalus altipinnis",
+      "family": "Squalidae",
+      "rarity": null,
+      "card": null,
+      "description": "A deepwater dogfish with a patchy range across Southeast Asia. In Australia it is known only from two specimens off the Rowley Shoals, Western Australia.",
+      "facts": [
+        { "label": "Depth", "value": "220 to 510 m" },
+        { "label": "Max length", "value": "58.9 cm" }
+      ],
+      "sources": ["FRDC Shark Report Card 2023: Squalus altipinnis", "FishBase species summary 63579"],
+      "sighting": { "site": null, "depth": null, "date": null, "method": "BRUV" },
+      "episode": { "title": "Upcoming episode", "url": null },
+      "inat_observation": null
+    }
+  ]
+}

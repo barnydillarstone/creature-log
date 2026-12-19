@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creature log · BlackFish</title>
+<meta name="description" content="Every deep-sea creature BlackFish has found on camera, with links to the video and the scientific records.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Silkscreen:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <a class="brand" href="./">BLACKFISH</a>
+      <h1>Creature log</h1>
+      <p>Every creature we've found on camera, and the ones we're still hunting.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Creature list">
+      <button class="btn tab" role="tab" id="tab-found" aria-selected="true">Found</button>
+      <button class="btn tab" role="tab" id="tab-hit" aria-selected="false" hidden>Hitlist</button>
+    </div>
+  </header>
+
+  <section class="mapbox" id="mapbox" aria-label="Map of sites">
+    <div id="map"></div>
+    <div class="map-search">
+      <label for="mapq" class="visually-hidden">Search a site</label>
+      <input id="mapq" type="search" placeholder="Search a site">
+      <ul id="mapresults"></ul>
+    </div>
+    <div class="map-tools">
+      <button class="btn" id="clearplace" hidden>Show everywhere</button>
+      <button class="btn" id="fullbtn" aria-pressed="false">Full screen map</button>
+    </div>
+    <div class="map-note" id="mapnote"></div>
+  </section>
+
+  <div class="filters">
+    <div class="field grow"><label class="label" for="q">Name</label><input id="q" type="search" placeholder="Search common or scientific name"></div>
+    <div class="field"><label class="label" for="fam">Family</label><select id="fam"><option value="all">All families</option></select></div>
+    <div class="field"><label class="label" for="rar">Rarity</label>
+      <select id="rar">
+        <option value="all">Any rarity</option>
+        <option value="0">0–25 Common</option>
+        <option value="26">26–50 Uncommon</option>
+        <option value="51">51–75 Rare</option>
+        <option value="76">76–100 Very rare</option>
+      </select></div>
+    <button class="btn" id="reset">Clear</button>
+  </div>
+
+  <div class="label" id="count" aria-live="polite"></div>
+  <div class="grid" id="grid"></div>
+</div>
+<script src="assets/leaflet/leaflet.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

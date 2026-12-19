@@ -1,0 +1,78 @@
+(async () => {
+  const page = document.getElementById('page');
+  const id = new URLSearchParams(location.search).get('id');
+  let data;
+  try { data = await CL.load(); } catch (e) { page.innerHTML = '<div class="empty">Could not load this creature. Try refreshing.</div>'; return; }
+  const c = (data.creatures || []).find((x) => x.id === id);
+  if (!c) { page.innerHTML = '<div class="empty">Creature not found. <a href="./">Back to the log</a></div>'; return; }
+  const e = CL.esc;
+  const L = CL.links(c);
+  const s = c.sighting || {};
+  const site = s.site && data.sites ? data.sites[s.site] : null;
+  document.title = `${c.name} · BlackFish creature log`;
+
+  // YouTube: embed at the timestamp when the link is a YouTube one
+  function embed(url) {
+    try {
+      const u = new URL(url);
+      let vid = null;
+      if (u.hostname.includes('youtu.be')) vid = u.pathname.slice(1);
+      else if (u.hostname.includes('youtube.com')) vid = u.searchParams.get('v');
+      if (!vid) return null;
+      const t = parseInt(u.searchParams.get('t') || '0', 10) || 0;
+      return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}${t ? '?start=' + t : ''}`;
+    } catch { return null; }
+  }
+  const src = L.youtube ? embed(L.youtube) : null;
+  const video = src
+    ? `<div class="video"><iframe src="${e(src)}" title="${e(c.name)} in ${e(c.episode.title)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+    : `<div class="video"><div><div class="label">${e(c.episode ? c.episode.title : 'Episode')}</div><p class="muted" style="margin:8px 0 0">The video goes here once the episode is out.</p></div></div>`;
+
+  const facts = (c.facts || []).map((f) => `<div><dt>${e(f.label)}</dt><dd>${e(f.value)}</dd></div>`).join('');
+
+  page.innerHTML = `
+  <div style="display:flex;flex-direction:column;gap:40px">
+    <section class="hero">
+      <div class="card"><div class="face">${CL.front(c)}</div></div>
+      <div class="info">
+        <div><h1>${e(c.name)}</h1><div class="sciname">${e(c.scientific_name || 'Species to be confirmed')}</div></div>
+        <div class="chips">
+          <span class="chip">Family · ${e(CL.tbc(c.family))}</span>
+          <span class="chip y">Rarity · ${typeof c.rarity === 'number' ? c.rarity + ' / 100' : 'TBC'}</span>
+        </div>
+        ${c.description ? `<p style="margin:0;font-size:17px;line-height:1.6;max-width:640px">${e(c.description)}</p>` : '<p class="muted" style="margin:0">Species details coming soon.</p>'}
+        ${facts ? `<dl class="facts">${facts}</dl>` : ''}
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="main"><h2>Our sighting</h2>${video}</div>
+      <div class="side">
+        <h2 class="visually-hidden">Sighting details</h2>
+        <dl class="kv" style="grid-template-columns:90px 1fr;font-size:15px;gap:10px 12px;margin-top:52px">
+          <dt>Episode</dt><dd>${e(c.episode ? c.episode.title : 'TBC')}</dd>
+          <dt>Site</dt><dd>${e(site ? site.name : 'TBC')}</dd>
+          <dt>Depth</dt><dd>${e(CL.tbc(s.depth))}</dd>
+          <dt>Date</dt><dd>${e(CL.tbc(s.date))}</dd>
+          <dt>Method</dt><dd>${e(CL.tbc(s.method))}</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="side" style="flex:1 1 320px;max-width:420px">
+        <h2>Links</h2>
+        <div class="links">
+          ${CL.linkRow(L.youtube, 'Watch on YouTube', 'red', '▶')}
+          ${CL.linkRow(L.inatObs, 'Our iNaturalist record')}
+          ${CL.linkRow(L.inatSpecies, 'Species on iNaturalist')}
+          ${CL.linkRow(L.iucn, 'IUCN Red List')}
+          ${CL.linkRow(L.fishbase, 'FishBase')}
+          ${CL.linkRow(L.gbif, 'GBIF')}
+        </div>
+      </div>
+    </section>
+
+    ${(c.sources || []).length ? `<footer class="src">Sources: ${c.sources.map(e).join('; ')}.</footer>` : ''}
+  </div>`;
+})();
