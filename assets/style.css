@@ -45,8 +45,12 @@ input, select { height: 44px; padding: 0 12px; background: var(--field); border:
 .map-note { position: absolute; left: 12px; bottom: 28px; z-index: 500; padding: 6px 10px; background: rgba(13,9,8,.88); font-family: var(--pixel); font-size: 12px; }
 .leaflet-container { background: var(--sea); font: 13px Inter, sans-serif; }
 .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9); }
-.pin { padding: 4px 8px; background: var(--panel); color: var(--yellow); border: 2px solid var(--yellow); font-family: var(--pixel); font-size: 12px; white-space: nowrap; transform: translate(-50%, -100%); display: inline-block; }
-.pin.on { background: var(--yellow); color: var(--panel); }
+.pin { position: relative; display: block; width: 0; height: 0; cursor: pointer; }
+.pin i { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; background: var(--yellow); border: 2px solid var(--panel); box-shadow: 0 0 0 2px var(--yellow); }
+.pin b { display: none; position: absolute; left: 12px; top: -12px; padding: 3px 8px; background: var(--panel); color: var(--yellow); border: 2px solid var(--yellow); font: 400 12px var(--pixel); white-space: nowrap; }
+#map.labels .pin b, .pin:hover b { display: block; }
+.pin.on i { background: var(--red); box-shadow: 0 0 0 2px var(--red); }
+.pin.on b { background: var(--yellow); color: var(--panel); }
 
 /* Cards */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, 240px); gap: 32px 24px; }

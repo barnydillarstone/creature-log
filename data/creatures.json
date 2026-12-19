@@ -1,5 +1,36 @@
 {
-  "sites": {},
+  "sites": {
+    "bali-drop-1": {
+      "name": "Bali drop 1",
+      "region": "Indonesia",
+      "lat": -8.62,
+      "lng": 115.66
+    },
+    "bali-drop-2": {
+      "name": "Bali drop 2",
+      "region": "Indonesia",
+      "lat": -8.7,
+      "lng": 115.71
+    },
+    "bali-drop-3": {
+      "name": "Bali drop 3",
+      "region": "Indonesia",
+      "lat": -8.79,
+      "lng": 115.73
+    },
+    "bali-drop-4": {
+      "name": "Bali drop 4",
+      "region": "Indonesia",
+      "lat": -8.88,
+      "lng": 115.68
+    },
+    "bali-drop-5": {
+      "name": "Bali drop 5",
+      "region": "Indonesia",
+      "lat": -8.93,
+      "lng": 115.54
+    }
+  },
   "creatures": [
     {
       "id": "smalltooth-cookiecutter-shark",
@@ -7,46 +38,105 @@
       "name": "Smalltooth cookiecutter shark",
       "scientific_name": "Isistius brasiliensis",
       "family": "Dalatiidae",
-      "rarity": null,
+      "rarity": 62,
       "card": "cards/cookiecutter-shark.png",
       "description": "A small shark, up to 56 cm long, found down to 3,700 m. It spends the day below 1,000 m and rises to the surface at night. Its glowing belly draws in whales, sharks and fish, and it bites round plugs out of them.",
       "facts": [
-        { "label": "Max length", "value": "56 cm" },
-        { "label": "Deepest", "value": "3,700 m" }
+        {
+          "label": "Max length",
+          "value": "56 cm"
+        },
+        {
+          "label": "Deepest",
+          "value": "3,700 m"
+        }
       ],
-      "sources": ["FishBase species summary 696", "Florida Museum species profile"],
-      "sighting": { "site": null, "depth": null, "date": null, "method": "BRUV" },
-      "episode": { "title": "Upcoming episode", "url": null },
+      "sources": [
+        "FishBase species summary 696",
+        "Florida Museum species profile"
+      ],
+      "sighting": {
+        "site": "bali-drop-1",
+        "depth": null,
+        "date": null,
+        "method": "BRUV"
+      },
+      "episode": {
+        "title": "Upcoming episode",
+        "url": null
+      },
       "inat_observation": null
     },
     {
-      "id": "sixgill-shark",
+      "id": "bluntnose-sixgill-shark",
       "status": "found",
-      "name": "Sixgill shark",
-      "scientific_name": null,
+      "name": "Bluntnose sixgill shark",
+      "scientific_name": "Hexanchus griseus",
       "family": "Hexanchidae",
-      "rarity": null,
-      "card": null,
-      "description": null,
-      "facts": [],
-      "sources": [],
-      "sighting": { "site": null, "depth": null, "date": null, "method": "BRUV" },
-      "episode": { "title": "Upcoming episode", "url": null },
+      "rarity": 45,
+      "card": "cards/bluntnose-sixgill-shark.png",
+      "description": "The largest sixgill shark, confirmed to 4.8 m long. It lives from the surface down to about 2,500 m, usually at 180 to 1,100 m. It has six gill slits, one dorsal fin set far back and large green eyes.",
+      "facts": [
+        {
+          "label": "Max length",
+          "value": "4.8 m"
+        },
+        {
+          "label": "Deepest",
+          "value": "2,500 m"
+        }
+      ],
+      "sources": [
+        "FishBase species summary 637",
+        "Shark-References: Hexanchus griseus",
+        "FRDC Shark Report Card 2023: Hexanchus griseus",
+        "Florida Museum: Bluntnose sixgill shark"
+      ],
+      "sighting": {
+        "site": "bali-drop-2",
+        "depth": null,
+        "date": null,
+        "method": "BRUV"
+      },
+      "episode": {
+        "title": "Upcoming episode",
+        "url": null
+      },
       "inat_observation": null
     },
     {
-      "id": "whitetail-chimaera",
+      "id": "whitefin-chimaera",
       "status": "found",
-      "name": "Whitetail chimaera",
-      "scientific_name": null,
-      "family": null,
-      "rarity": null,
-      "card": null,
-      "description": null,
-      "facts": [],
-      "sources": [],
-      "sighting": { "site": null, "depth": null, "date": null, "method": "BRUV" },
-      "episode": { "title": "Upcoming episode", "url": null },
+      "name": "Whitefin chimaera",
+      "scientific_name": "Chimaera argiloba",
+      "family": "Chimaeridae",
+      "rarity": 90,
+      "card": "cards/whitefin-chimaera.png",
+      "description": "A grey-silver chimaera, up to 91 cm long, caught at 370 to 520 m over the upper continental slope. It is named for the white edge on its first dorsal fin, and its dorsal spine is longer than the fin.",
+      "facts": [
+        {
+          "label": "Max length",
+          "value": "91 cm"
+        },
+        {
+          "label": "Depth",
+          "value": "370 to 520 m"
+        }
+      ],
+      "sources": [
+        "FishBase species summary 64140",
+        "FRDC Shark Report Card 2023: Chimaera argiloba"
+      ],
+      "sighting": {
+        "site": "bali-drop-3",
+        "depth": null,
+        "date": null,
+        "method": "BRUV"
+      },
+      "episode": {
+        "title": "Upcoming episode",
+        "url": null
+      },
       "inat_observation": null
     },
     {
@@ -55,16 +145,33 @@
       "name": "Western longnose spurdog",
       "scientific_name": "Squalus nasutus",
       "family": "Squalidae",
-      "rarity": null,
-      "card": null,
-      "description": "A little-known deepwater dogfish of Western Australia, Indonesia and the Philippines, living on the continental slope. Unlike most spurdogs, which school, it appears to live alone.",
+      "rarity": 75,
+      "card": "cards/western-longnose-spurdog.png",
+      "description": "A little-known deepwater dogfish of Western Australia, Indonesia and the Philippines, found at 300 to 510 m. It has similar blade-like teeth in both jaws. Unlike most spurdogs, it seems to live alone.",
       "facts": [
-        { "label": "Depth", "value": "300 to 510 m" },
-        { "label": "Length", "value": "At least 55 cm" }
+        {
+          "label": "Depth",
+          "value": "300 to 510 m"
+        },
+        {
+          "label": "Length",
+          "value": "At least 55 cm"
+        }
       ],
-      "sources": ["FRDC Shark Report Card 2023: Squalus nasutus", "Fishes of Australia: Squalus nasutus"],
-      "sighting": { "site": null, "depth": null, "date": null, "method": "BRUV" },
-      "episode": { "title": "Upcoming episode", "url": null },
+      "sources": [
+        "FRDC Shark Report Card 2023: Squalus nasutus",
+        "Fishes of Australia: Squalus nasutus"
+      ],
+      "sighting": {
+        "site": "bali-drop-4",
+        "depth": null,
+        "date": null,
+        "method": "BRUV"
+      },
+      "episode": {
+        "title": "Upcoming episode",
+        "url": null
+      },
       "inat_observation": null
     },
     {
@@ -73,16 +180,34 @@
       "name": "Western highfin spurdog",
       "scientific_name": "Squalus altipinnis",
       "family": "Squalidae",
-      "rarity": null,
-      "card": null,
-      "description": "A deepwater dogfish with a patchy range across Southeast Asia. In Australia it is known only from two specimens off the Rowley Shoals, Western Australia.",
+      "rarity": 85,
+      "card": "cards/western-highfin-spurdog.png",
+      "description": "A deepwater dogfish, up to 59 cm long, with a patchy range across Southeast Asia. It has an upright first dorsal fin with large spines. In Australia it is known from only two specimens.",
       "facts": [
-        { "label": "Depth", "value": "220 to 510 m" },
-        { "label": "Max length", "value": "58.9 cm" }
+        {
+          "label": "Depth",
+          "value": "220 to 510 m"
+        },
+        {
+          "label": "Max length",
+          "value": "58.9 cm"
+        }
       ],
-      "sources": ["FRDC Shark Report Card 2023: Squalus altipinnis", "FishBase species summary 63579"],
-      "sighting": { "site": null, "depth": null, "date": null, "method": "BRUV" },
-      "episode": { "title": "Upcoming episode", "url": null },
+      "sources": [
+        "FRDC Shark Report Card 2023: Squalus altipinnis",
+        "FishBase species summary 63579",
+        "Fishes of Australia: Squalus altipinnis"
+      ],
+      "sighting": {
+        "site": "bali-drop-5",
+        "depth": null,
+        "date": null,
+        "method": "BRUV"
+      },
+      "episode": {
+        "title": "Upcoming episode",
+        "url": null
+      },
       "inat_observation": null
     }
   ]

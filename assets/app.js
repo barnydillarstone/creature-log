@@ -95,7 +95,21 @@
   // Map
   const hasMap = typeof L !== 'undefined';
   if (!hasMap) document.getElementById('mapbox').hidden = true;
-  const map = hasMap ? L.map('map', { worldCopyJump: true, zoomControl: true }).setView([10, 60], 2) : null;
+  const map = hasMap ? L.map('map', { worldCopyJump: true, zoomControl: true, maxBounds: [[-85.05, -1080], [85.05, 1080]], maxBoundsViscosity: 1 }).setView([10, 60], 2) : null;
+  // Never show past the poles: the lowest zoom is the one where the world is at least as tall as the map.
+  function fitMinZoom() {
+    if (!hasMap) return;
+    const h = map.getSize().y;
+    const z = Math.max(1, Math.ceil(Math.log2(h / 256)));
+    map.setMinZoom(z);
+    if (map.getZoom() < z) map.setZoom(z);
+  }
+  if (hasMap) {
+    fitMinZoom();
+    map.on('resize', fitMinZoom);
+    const showLabels = () => document.getElementById('map').classList.toggle('labels', map.getZoom() >= 8);
+    map.on('zoomend', showLabels); showLabels();
+  }
   if (hasMap) L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
   const layer = hasMap ? L.layerGroup().addTo(map) : null;
   function drawPins() {
@@ -106,12 +120,18 @@
     const ids = Object.keys(counts).filter((id) => sites[id] && typeof sites[id].lat === 'number');
     ids.forEach((id) => {
       const s = sites[id];
-      const icon = L.divIcon({ className: '', html: `<span class="pin${state.place === id ? ' on' : ''}">${CL.esc(s.name)} · ${counts[id]}</span>`, iconSize: null });
-      L.marker([s.lat, s.lng], { icon, title: `Show creatures at ${s.name}`, keyboard: true })
+      const here = pool().filter((c) => c.sighting && c.sighting.site === id);
+      const label = here.length === 1 ? here[0].name : `${s.name} · ${here.length}`;
+      const icon = L.divIcon({ className: '', html: `<span class="pin${state.place === id ? ' on' : ''}"><i></i><b>${CL.esc(label)}</b></span>`, iconSize: null });
+      L.marker([s.lat, s.lng], { icon, title: label, keyboard: true })
         .on('click', () => { state.place = state.place === id ? null : id; render(); })
         .addTo(layer);
     });
     $('mapnote').textContent = ids.length ? 'Click a pin to filter the cards' : 'Sites are added as episodes come out';
+    if (!drawPins.fitted && ids.length) {
+      drawPins.fitted = true;
+      map.fitBounds(ids.map((id) => [sites[id].lat, sites[id].lng]), { padding: [60, 60], maxZoom: 10 });
+    }
   }
   $('clearplace').onclick = () => { state.place = null; render(); };
   $('fullbtn').onclick = () => {
@@ -119,7 +139,7 @@
     $('fullbtn').textContent = full ? 'Show cards' : 'Full screen map';
     $('fullbtn').setAttribute('aria-pressed', full);
     document.body.style.overflow = full ? 'hidden' : '';
-    setTimeout(() => map.invalidateSize(), 50);
+    setTimeout(() => { map.invalidateSize(); fitMinZoom(); }, 50);
     if (full) $('mapq').focus();
   };
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('mapbox').classList.contains('full')) $('fullbtn').click(); });

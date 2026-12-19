@@ -1,0 +1,17 @@
+[
+ {"out": "cookiecutter-shark.png", "name": "COOKIECUTTER SHARK", "scientific_name": "ISISTIUS BRASILIENSIS", "sprite": "cookiecutter_shark", "rarity": 62,
+  "description": "A SMALL SHARK, UP TO 56 CM LONG, FOUND DOWN TO 3,700 M. IT SPENDS THE DAY BELOW 1,000 M AND RISES TO THE SURFACE AT NIGHT. ITS GLOWING BELLY DRAWS IN WHALES, SHARKS AND FISH, AND IT BITES ROUND PLUGS OUT OF THEM.",
+  "moves": [["ATTACK", "COOKIE BITE", 80], ["DEFENCE", "GLOWING BELLY", 70], ["SPECIAL", "NIGHT RISE", 75]]},
+ {"out": "bluntnose-sixgill-shark.png", "name": "BLUNTNOSE SIXGILL", "scientific_name": "HEXANCHUS GRISEUS", "sprite": "bluntnose_sixgill", "rarity": 45,
+  "description": "THE LARGEST SIXGILL SHARK, CONFIRMED TO 4.8 M LONG. IT LIVES FROM THE SURFACE DOWN TO ABOUT 2,500 M, USUALLY AT 180 TO 1,100 M. IT HAS SIX GILL SLITS, ONE DORSAL FIN SET FAR BACK AND LARGE GREEN EYES.",
+  "moves": [["ATTACK", "SAW TEETH", 85], ["DEFENCE", "SHEER SIZE", 90], ["SPECIAL", "DEEP DIVE", 80]]},
+ {"out": "whitefin-chimaera.png", "name": "WHITEFIN CHIMAERA", "scientific_name": "CHIMAERA ARGILOBA", "sprite": "whitefin_chimaera", "rarity": 90,
+  "description": "A GREY-SILVER CHIMAERA, UP TO 91 CM LONG, CAUGHT AT 370 TO 520 M OVER THE UPPER CONTINENTAL SLOPE. IT IS NAMED FOR THE WHITE EDGE ON ITS FIRST DORSAL FIN, AND ITS DORSAL SPINE IS LONGER THAN THE FIN.",
+  "moves": [["ATTACK", "CRUSH PLATES", 40], ["DEFENCE", "DORSAL SPINE", 70], ["SPECIAL", "GHOST GLIDE", 55]]},
+ {"out": "western-longnose-spurdog.png", "name": "LONGNOSE SPURDOG", "scientific_name": "SQUALUS NASUTUS", "sprite": "western_longnose_spurdog", "rarity": 75,
+  "description": "A LITTLE-KNOWN DEEPWATER DOGFISH OF WESTERN AUSTRALIA, INDONESIA AND THE PHILIPPINES, FOUND AT 300 TO 510 M. IT HAS SIMILAR BLADE-LIKE TEETH IN BOTH JAWS. UNLIKE MOST SPURDOGS, IT SEEMS TO LIVE ALONE.",
+  "moves": [["ATTACK", "BLADE TEETH", 45], ["DEFENCE", "FIN SPINES", 60], ["SPECIAL", "LONE HUNTER", 40]]},
+ {"out": "western-highfin-spurdog.png", "name": "HIGHFIN SPURDOG", "scientific_name": "SQUALUS ALTIPINNIS", "sprite": "western_highfin_spurdog", "rarity": 85,
+  "description": "A DEEPWATER DOGFISH, UP TO 59 CM LONG, WITH A PATCHY RANGE ACROSS SOUTHEAST ASIA. IT HAS AN UPRIGHT FIRST DORSAL FIN WITH LARGE SPINES. IN AUSTRALIA IT IS KNOWN FROM ONLY TWO SPECIMENS.",
+  "moves": [["ATTACK", "SNAP BITE", 40], ["DEFENCE", "HIGH SPINES", 65], ["SPECIAL", "RARE FIND", 70]]}
+]

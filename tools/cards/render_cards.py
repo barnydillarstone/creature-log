@@ -1,0 +1,17 @@
+"""Render creature log cards for the website.
+Needs blackfish-edit-system/tools/graphics on PYTHONPATH and BLACKFISH_FONTS set (see pixelkit.py there).
+    PYTHONPATH=../blackfish-edit-system/tools/graphics python tools/cards/render_cards.py
+"""
+import json, os, sys
+here = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, here)
+import sprites
+from extra_sprites import EXTRA
+sprites.SPRITES.update(EXTRA)
+import creature_card
+creature_card.SPRITES.update(EXTRA)
+from pixelkit import scale
+out_dir = os.path.join(here, '..', '..', 'cards')
+for spec in json.load(open(os.path.join(here, 'specs.json'))):
+    scale(creature_card.render(spec), 2).save(os.path.join(out_dir, spec['out']))
+    print('wrote', spec['out'])
