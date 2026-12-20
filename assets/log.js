@@ -44,9 +44,9 @@
 
   $('codeform').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const code = $('code').value.trim(), msg = $('msg');
+    const code = $('code').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), msg = $('msg');
     msg.className = 'msg';
-    if (!/^\d{4}$/.test(code)) { msg.classList.add('bad'); msg.textContent = 'Codes are 4 numbers.'; return; }
+    if (!/^[A-Z0-9]{4}$/.test(code)) { msg.classList.add('bad'); msg.textContent = 'Codes are 4 letters and numbers.'; return; }
     let r;
     try { r = await LogAPI.unlock(session.token, code); } catch (err) { msg.classList.add('bad'); msg.textContent = "Can't reach the creature log right now."; return; }
     const name = (slug) => (creatures.find((c) => c.id === slug) || {}).name || 'a creature';

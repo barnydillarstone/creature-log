@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Silkscreen:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261220b">
+<link rel="stylesheet" href="assets/style.css?v=20261220c">
 <style>
   .me { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .panel { background: var(--panel); border: 2px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
@@ -16,7 +16,7 @@
   .bar { height: 16px; background: var(--field); border: 2px solid var(--line); }
   .bar i { display: block; height: 100%; background: var(--yellow); width: 0; }
   .codeform { display: flex; gap: 12px; flex-wrap: wrap; }
-  .codeform input { flex: 1 1 140px; font-family: var(--display); font-size: 32px; letter-spacing: 8px; text-align: center; max-width: 220px; }
+  .codeform input { flex: 1 1 140px; text-transform: uppercase; font-family: var(--display); font-size: 32px; letter-spacing: 8px; text-align: center; max-width: 220px; }
   .msg { font-family: var(--pixel); font-size: 13px; min-height: 20px; }
   .msg.ok { color: var(--yellow); } .msg.bad { color: var(--red); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px; }
@@ -37,7 +37,7 @@
     <div>
       <a class="brand" href="./">BLACKFISH</a>
       <h1>My log</h1>
-      <p>Find the code in a BlackFish video and type it in to collect that creature's card.</p>
+      <p>Find the 4-character code in a BlackFish video and type it in to collect that creature's card.</p>
     </div>
     <button class="btn" id="signout" hidden>Sign out</button>
   </header>
@@ -60,8 +60,8 @@
     <section class="panel" style="margin-top:16px" aria-labelledby="code-h">
       <h2 id="code-h" style="margin:0">Enter a code</h2>
       <form class="codeform" id="codeform">
-        <label class="visually-hidden" for="code">4-number code</label>
-        <input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="0000">
+        <label class="visually-hidden" for="code">4-character code</label>
+        <input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="AB3K">
         <button class="btn primary" type="submit">Unlock</button>
       </form>
       <div class="msg" id="msg" aria-live="polite"></div>
@@ -79,8 +79,8 @@
     <a class="btn primary" href="diver.html">Get or enter a Diver Name</a>
   </section>
 </div>
-<script src="assets/config.js?v=20261220b"></script>
-<script src="assets/api.js?v=20261220b"></script>
-<script src="assets/log.js?v=20261220b"></script>
+<script src="assets/config.js?v=20261220c"></script>
+<script src="assets/api.js?v=20261220c"></script>
+<script src="assets/log.js?v=20261220c"></script>
 </body>
 </html>

@@ -73,7 +73,12 @@
     </section>
 
     <section class="split">
-      <div class="side" style="flex:1 1 320px;max-width:420px">
+      <div class="main" style="flex:999 1 420px">
+        <h2>Where it's been recorded</h2>
+        <div id="recmap" class="recmap" role="img" aria-label="Map of places this species has been recorded"></div>
+        <p class="label" id="recnote" style="margin:0"></p>
+      </div>
+      <div class="side" style="flex:1 1 280px;max-width:420px">
         <h2>Links</h2>
         <div class="links">
           ${CL.linkRow(L.youtube, 'Watch on YouTube', 'red', '▶')}
@@ -88,4 +93,27 @@
 
     ${(c.sources || []).length ? `<footer class="src">Sources: ${c.sources.map(e).join('; ')}.</footer>` : ''}
   </div>`;
+
+  // Small map: every GBIF record with a location (includes iNaturalist research-grade records,
+  // museum specimens and surveys), with our own sighting pinned on top.
+  const LL = window.L;   // Leaflet (L in this file is the links object)
+  const gbif = c.ids && c.ids.gbif;
+  const box = document.getElementById('recmap');
+  if (!gbif || !LL) { box.closest('.main').hidden = true; return; }
+  const m = LL.map(box, { worldCopyJump: true, scrollWheelZoom: false, zoomControl: true, attributionControl: true,
+    maxBounds: [[-85.05, -1080], [85.05, 1080]], maxBoundsViscosity: 1, minZoom: 1 }).setView([10, site ? site.lng : 100], 1);
+  LL.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 10,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
+  LL.tileLayer(`https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?taxonKey=${encodeURIComponent(gbif)}&style=orange.marker`, {
+    maxZoom: 10, attribution: 'Records: <a href="https://www.gbif.org">GBIF</a>' }).addTo(m);
+  if (site && typeof site.lat === 'number') {
+    LL.marker([site.lat, site.lng], { icon: LL.divIcon({ className: '', html: '<span class="pin on"><i></i><b>Our sighting</b></span>', iconSize: null }), keyboard: false }).addTo(m);
+  }
+  try {
+    const r = await fetch(`https://api.gbif.org/v1/occurrence/search?taxonKey=${encodeURIComponent(gbif)}&hasCoordinate=true&limit=0`).then((x) => x.json());
+    const n = r.count || 0;
+    document.getElementById('recnote').innerHTML = `${n.toLocaleString('en-GB')} record${n === 1 ? '' : 's'} worldwide, from <a href="${e(L.gbif)}" target="_blank" rel="noopener">GBIF</a> (including iNaturalist). Dots show where it has been found, not its full range.`;
+  } catch (err) {
+    document.getElementById('recnote').textContent = 'Dots show where it has been recorded (GBIF, including iNaturalist).';
+  }
 })();
