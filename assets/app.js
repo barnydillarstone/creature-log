@@ -3,6 +3,13 @@
   const state = { tab: 'found', q: '', fam: 'all', rar: 'all', place: null, flipped: new Set() };
   let data;
   try { data = await CL.load(); } catch (e) { $('grid').innerHTML = '<div class="empty">Could not load the creature log. Try refreshing.</div>'; return; }
+  const me = await CL.collected();
+  // A found creature is only shown in full to visitors who have collected its card.
+  const isLocked = (c) => c.status === 'found' && !me.owned.has(c.id);
+  const who = $('who');
+  if (who) who.innerHTML = me.signedIn && me.name
+    ? `<a class="btn primary" href="log.html">My log · ${CL.esc(me.name)}</a>`
+    : `<a class="btn primary" href="diver.html">Get a Diver Name</a>`;
   const sites = data.sites || {};
   const all = data.creatures || [];
   const pool = () => all.filter((c) => c.status === state.tab);
@@ -37,7 +44,7 @@
     const lo = state.rar === 'all' ? null : Number(state.rar);
     const hi = lo === null ? null : (lo === 0 ? 25 : lo + 24);
     return pool().filter((c) =>
-      (!q || c.name.toLowerCase().includes(q) || (c.scientific_name || '').toLowerCase().includes(q)) &&
+      (!q || (!isLocked(c) && (c.name.toLowerCase().includes(q) || (c.scientific_name || '').toLowerCase().includes(q)))) &&
       (state.fam === 'all' || c.family === state.fam) &&
       (!state.place || (c.sighting && c.sighting.site === state.place)) &&
       (lo === null || (typeof c.rarity === 'number' && c.rarity >= lo && c.rarity <= hi)));
@@ -45,6 +52,10 @@
 
   // Cards
   function card(c) {
+    if (isLocked(c)) return `<div class="slot">
+      <div class="flip"><div class="inner"><div class="face">${CL.locked(c)}</div></div></div>
+      <div class="row"><a class="btn primary" href="${me.signedIn ? 'log.html' : 'diver.html'}">${me.signedIn ? 'Enter a code' : 'Get a Diver Name to collect'}</a></div>
+    </div>`;
     const L = CL.links(c);
     const site = siteOf(c);
     const found = c.status === 'found';
@@ -121,7 +132,7 @@
     ids.forEach((id) => {
       const s = sites[id];
       const here = pool().filter((c) => c.sighting && c.sighting.site === id);
-      const label = here.length === 1 ? here[0].name : `${s.name} · ${here.length}`;
+      const label = here.length === 1 ? (isLocked(here[0]) ? '???' : here[0].name) : `${s.name} · ${here.length}`;
       const icon = L.divIcon({ className: '', html: `<span class="pin${state.place === id ? ' on' : ''}"><i></i><b>${CL.esc(label)}</b></span>`, iconSize: null });
       L.marker([s.lat, s.lng], { icon, title: label, keyboard: true })
         .on('click', () => { state.place = state.place === id ? null : id; render(); })

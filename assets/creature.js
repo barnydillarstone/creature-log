@@ -6,6 +6,19 @@
   const c = (data.creatures || []).find((x) => x.id === id);
   if (!c) { page.innerHTML = '<div class="empty">Creature not found. <a href="./">Back to the log</a></div>'; return; }
   const e = CL.esc;
+  if (c.status === 'found') {
+    const me = await CL.collected();
+    if (!me.owned.has(c.id)) {
+      document.title = 'Locked card · BlackFish creature log';
+      page.innerHTML = `<section class="hero">
+        <div class="card"><div class="face">${CL.locked(c)}</div></div>
+        <div class="info"><h1>Not collected yet</h1>
+          <p style="margin:0;font-size:17px;line-height:1.6;max-width:560px">Find this creature's code in the video and enter it in your log to unlock its card and page.</p>
+          <div><a class="btn primary" href="${me.signedIn ? 'log.html' : 'diver.html'}">${me.signedIn ? 'Enter a code' : 'Get a Diver Name'}</a></div>
+        </div></section>`;
+      return;
+    }
+  }
   const L = CL.links(c);
   const s = c.sighting || {};
   const site = s.site && data.sites ? data.sites[s.site] : null;
@@ -68,7 +81,7 @@
           ${CL.linkRow(L.inatSpecies, 'Species on iNaturalist')}
           ${CL.linkRow(L.iucn, 'IUCN Red List')}
           ${CL.linkRow(L.fishbase, 'FishBase')}
-          ${CL.linkRow(L.gbif, 'GBIF')}
+          ${CL.linkRow(L.gbif, 'Sightings worldwide (GBIF)')}
         </div>
       </div>
     </section>

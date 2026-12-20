@@ -65,7 +65,12 @@
         "title": "Upcoming episode",
         "url": null
       },
-      "inat_observation": null
+      "inat_observation": null,
+      "ids": {
+        "inat_taxon": 103503,
+        "gbif": 2420875,
+        "iucn": "41830/2956761"
+      }
     },
     {
       "id": "bluntnose-sixgill-shark",
@@ -102,7 +107,12 @@
         "title": "Upcoming episode",
         "url": null
       },
-      "inat_observation": null
+      "inat_observation": null,
+      "ids": {
+        "inat_taxon": 102743,
+        "gbif": 2420569,
+        "iucn": "10030/495630"
+      }
     },
     {
       "id": "whitefin-chimaera",
@@ -137,7 +147,12 @@
         "title": "Upcoming episode",
         "url": null
       },
-      "inat_observation": null
+      "inat_observation": null,
+      "ids": {
+        "inat_taxon": 188776,
+        "gbif": 2417341,
+        "iucn": "195427/68616928"
+      }
     },
     {
       "id": "western-longnose-spurdog",
@@ -172,7 +187,12 @@
         "title": "Upcoming episode",
         "url": null
       },
-      "inat_observation": null
+      "inat_observation": null,
+      "ids": {
+        "inat_taxon": 113041,
+        "gbif": 5216347,
+        "iucn": "42726/68645393"
+      }
     },
     {
       "id": "western-highfin-spurdog",
@@ -208,7 +228,12 @@
         "title": "Upcoming episode",
         "url": null
       },
-      "inat_observation": null
+      "inat_observation": null,
+      "ids": {
+        "inat_taxon": 113027,
+        "gbif": 5216349,
+        "iucn": "158616/5241598"
+      }
     }
   ]
 }
