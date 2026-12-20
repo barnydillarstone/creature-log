@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get your Diver Name · BlackFish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Silkscreen:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .diver { max-width: 640px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  .panel { background: var(--panel); border: 2px solid var(--line); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .panel.warn { border-color: var(--red); }
+  .namebox { background: var(--sea); border: 2px solid var(--line); padding: 20px 16px; text-align: center; }
+  .namebox .adj, .namebox .ani { font-family: var(--display); font-size: 44px; line-height: 1; text-transform: uppercase; }
+  .namebox .pw { font-family: var(--display); font-size: 52px; line-height: 1; color: var(--yellow); letter-spacing: 6px; }
+  .pair { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: 12px; }
+  .pair .namebox { display: flex; flex-direction: column; justify-content: center; }
+  .fields { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+  .fields .full { grid-column: 1 / -1; }
+  .fields div { display: flex; flex-direction: column; gap: 6px; }
+  @media (max-width: 600px) { .pair, .fields { grid-template-columns: minmax(0,1fr); } }
+  .namebox .tag { font-family: var(--pixel); font-size: 13px; color: var(--sea-text); margin-bottom: 10px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .actions .btn { flex: 1 1 180px; }
+  .warnhead { font-family: var(--pixel); font-weight: 700; font-size: 16px; color: var(--red); }
+  .steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .check { display: flex; gap: 12px; align-items: center; font-family: var(--pixel); font-size: 13px; cursor: pointer; }
+  .check input { width: 24px; height: 24px; accent-color: var(--yellow); }
+  .enter { display: flex; flex-direction: column; gap: 8px; }
+  .enter input { text-transform: uppercase; font-family: var(--pixel); }
+  .err { font-family: var(--pixel); font-size: 12px; color: var(--red); min-height: 18px; }
+  .linkbtn { background: none; border: 0; padding: 0; color: var(--yellow); font-family: var(--pixel); font-size: 13px; cursor: pointer; text-decoration: underline; min-height: 44px; align-self: flex-start; }
+  .status { font-family: var(--pixel); font-size: 12px; color: var(--muted); min-height: 18px; }
+  @media (max-width: 600px) { .namebox .adj, .namebox .ani { font-size: 34px; } .namebox .pw { font-size: 44px; } .panel { padding: 18px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <a class="brand" href="./">BLACKFISH</a>
+      <h1>Diver Name</h1>
+      <p>Your Diver Name keeps your creature cards safe.</p>
+    </div>
+  </header>
+
+  <main class="diver">
+    <!-- Step 1: pick a name -->
+    <section class="panel" id="step-pick" aria-labelledby="pick-h">
+      <h2 id="pick-h">Get your Diver Name</h2>
+      <p class="muted" style="margin:0">This is your name in the creature log. Don't like it? Get a new one. You'll get a secret password on the next screen.</p>
+      <div class="namebox" aria-live="polite">
+        <div class="tag">DIVER NAME</div>
+        <div><span class="adj" id="n-adj"></span></div>
+        <div><span class="ani" id="n-ani"></span></div>
+      </div>
+      <div class="err" id="pick-err" aria-live="polite"></div>
+      <div class="actions">
+        <button class="btn" id="reroll">New name</button>
+        <button class="btn primary" id="choose">Use this name</button>
+      </div>
+      <button class="linkbtn" id="have">I already have a Diver Name</button>
+      <div class="enter" id="enterbox" hidden>
+        <div class="fields">
+          <div><label class="label" for="w1">First word</label><input id="w1" list="adjlist" autocomplete="off" spellcheck="false" placeholder="BRAVE"></div>
+          <div><label class="label" for="w2">Second word</label><input id="w2" list="anilist" autocomplete="off" spellcheck="false" placeholder="WOBBEGONG"></div>
+          <div class="full"><label class="label" for="pwin">Password</label><input id="pwin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="4 numbers"></div>
+        </div>
+        <datalist id="adjlist"></datalist><datalist id="anilist"></datalist>
+        <div class="err" id="enter-err" aria-live="polite"></div>
+        <button class="btn primary" id="load">Load my log</button>
+      </div>
+    </section>
+
+    <!-- Step 2: save it -->
+    <section class="panel warn" id="step-save" aria-labelledby="save-h" hidden>
+      <div class="warnhead" id="save-h">! SAVE YOUR NAME AND PASSWORD</div>
+      <div class="pair">
+      <div class="namebox">
+        <div class="tag">DIVER NAME</div>
+        <div><span class="adj" id="s-adj"></span></div>
+        <div><span class="ani" id="s-ani"></span></div>
+      </div>
+      <div class="namebox">
+        <div class="tag">PASSWORD</div>
+        <div><span class="pw" id="s-pw"></span></div>
+      </div>
+      </div>
+      <p style="margin:0">Your Diver Name and password are your <strong>save file</strong>. You need both to get your cards back on a new phone, tablet or computer.</p>
+      <p style="margin:0">If you lose them, your cards are gone. We can't find them for you, because we don't keep emails.</p>
+      <p style="margin:0">Keep your password secret. Your Diver Name is fine to share.</p>
+      <ol class="steps">
+        <li>Write them both down, or take a screenshot.</li>
+        <li>Keep them somewhere safe.</li>
+      </ol>
+      <div class="actions">
+        <button class="btn" id="copy">Copy name and password</button>
+      </div>
+      <div class="status" id="copy-status" aria-live="polite"></div>
+      <label class="check"><input type="checkbox" id="saved"> I've saved my name and password</label>
+      <div class="actions">
+        <button class="btn primary" id="confirm" aria-disabled="true">Start my log</button>
+      </div>
+    </section>
+
+    <!-- Step 3: done -->
+    <section class="panel" id="step-done" aria-labelledby="done-h" hidden>
+      <h2 id="done-h">Welcome aboard</h2>
+      <div class="namebox">
+        <div class="tag">DIVER NAME</div>
+        <div><span class="adj" id="d-adj"></span></div>
+        <div><span class="ani" id="d-ani"></span></div>
+      </div>
+      <p style="margin:0">Find a code in a BlackFish video and type it into your log to unlock that creature's card.</p>
+      <a class="btn primary" href="log.html">Open my log</a>
+    </section>
+  </main>
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/names.js"></script>
+<script src="assets/diver.js"></script>
+</body>
+</html>

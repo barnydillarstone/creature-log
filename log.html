@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My log · BlackFish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Silkscreen:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .me { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .panel { background: var(--panel); border: 2px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .who { font-family: var(--display); font-size: 40px; line-height: 1; text-transform: uppercase; }
+  .lvl { font-family: var(--display); font-size: 34px; line-height: 1; color: var(--yellow); }
+  .bar { height: 16px; background: var(--field); border: 2px solid var(--line); }
+  .bar i { display: block; height: 100%; background: var(--yellow); width: 0; }
+  .codeform { display: flex; gap: 12px; flex-wrap: wrap; }
+  .codeform input { flex: 1 1 140px; font-family: var(--display); font-size: 32px; letter-spacing: 8px; text-align: center; max-width: 220px; }
+  .msg { font-family: var(--pixel); font-size: 13px; min-height: 20px; }
+  .msg.ok { color: var(--yellow); } .msg.bad { color: var(--red); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+  .slot { background: var(--panel); border: 2px solid var(--line); aspect-ratio: 5 / 7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; }
+  .slot img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+  .slot.got { padding: 0; border-color: var(--yellow); }
+  .slot .q { font-family: var(--display); font-size: 96px; line-height: 1; color: var(--line); }
+  .slot .hint { font-family: var(--pixel); font-size: 12px; color: var(--muted); }
+  .slot.new { animation: pop .5s steps(4); }
+  @keyframes pop { from { transform: scale(.8); } to { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .slot.new { animation: none; } }
+  @media (max-width: 700px) { .me { grid-template-columns: minmax(0, 1fr); } .who { font-size: 32px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <a class="brand" href="./">BLACKFISH</a>
+      <h1>My log</h1>
+      <p>Find the code in a BlackFish video and type it in to collect that creature's card.</p>
+    </div>
+    <button class="btn" id="signout" hidden>Sign out</button>
+  </header>
+
+  <main id="main" hidden>
+    <section class="me">
+      <div class="panel">
+        <div class="label">DIVER</div>
+        <div class="who" id="who"></div>
+        <div class="label" id="count"></div>
+      </div>
+      <div class="panel">
+        <div class="label">LEVEL</div>
+        <div class="lvl" id="lvl"></div>
+        <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+        <div class="label" id="next"></div>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:16px" aria-labelledby="code-h">
+      <h2 id="code-h" style="margin:0">Enter a code</h2>
+      <form class="codeform" id="codeform">
+        <label class="visually-hidden" for="code">4-number code</label>
+        <input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="0000">
+        <button class="btn primary" type="submit">Unlock</button>
+      </form>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </section>
+
+    <section style="margin-top:24px" aria-labelledby="cards-h">
+      <h2 id="cards-h">Season 1 cards</h2>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <section class="panel" id="out" hidden>
+    <h2 style="margin:0">You're not signed in</h2>
+    <p style="margin:0">Get a Diver Name to start collecting cards, or sign in with the one you have.</p>
+    <a class="btn primary" href="diver.html">Get or enter a Diver Name</a>
+  </section>
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/log.js"></script>
+</body>
+</html>
