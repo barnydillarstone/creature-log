@@ -107,6 +107,8 @@
   const hasMap = typeof L !== 'undefined';
   if (!hasMap) document.getElementById('mapbox').hidden = true;
   const map = hasMap ? L.map('map', { worldCopyJump: true, zoomControl: true, maxBounds: [[-85.05, -1080], [85.05, 1080]], maxBoundsViscosity: 1 }).setView([10, 60], 2) : null;
+  // Credit only the map data (required by OpenStreetMap); no Leaflet prefix or flag.
+  if (map) map.attributionControl.setPrefix(false);
   // Never show past the poles: the lowest zoom is the one where the world is at least as tall as the map.
   function fitMinZoom() {
     if (!hasMap) return;

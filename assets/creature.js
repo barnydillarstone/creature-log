@@ -102,6 +102,7 @@
   if (!gbif || !LL) { box.closest('.main').hidden = true; return; }
   const m = LL.map(box, { worldCopyJump: true, scrollWheelZoom: false, zoomControl: true, attributionControl: true,
     maxBounds: [[-85.05, -1080], [85.05, 1080]], maxBoundsViscosity: 1, minZoom: 1 }).setView([10, site ? site.lng : 100], 1);
+  m.attributionControl.setPrefix(false);   // credit the map data only, no Leaflet prefix or flag
   LL.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 10,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
   LL.tileLayer(`https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?taxonKey=${encodeURIComponent(gbif)}&style=orange.marker`, {
