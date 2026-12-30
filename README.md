@@ -11,7 +11,8 @@ Everything comes from `data/creatures.json`.
 - `status`: `found` or `hitlist`.
 - `scientific_name`: leave `null` until the ID is confirmed. IUCN, iNaturalist, FishBase and GBIF links are built from it, so they appear once it is set.
 - `card`: path to the rendered card PNG in `cards/` (made with `tools/graphics/creature_card.py` in blackfish-edit-system). `null` shows a placeholder card.
-- `rarity`: a number from 0 to 100, or `null` (shows TBC). Current scores are provisional estimates; the plan is 100 - 15 x log10(GBIF records) once the counts are pulled.
+- `rarity`: a number from 0 to 100, or `null` (shows TBC). See "Rarity" below.
+- `gbif`: the two GBIF counts behind the score (`live` and `all`) and the date they were checked.
 - `sighting.site`: an id from `sites`. Each site needs `name`, `region`, `lat` and `lng`. Pins only appear for sites with coordinates.
 - `episode.url`: a YouTube link. Add `&t=123` (seconds) to start at the moment; the creature page embeds it from that point.
 - `inat_observation`: link to our own iNaturalist observation.
@@ -19,9 +20,22 @@ Everything comes from `data/creatures.json`.
 
 Anything unconfirmed stays `null` and shows as TBC. Never guess.
 
+## Rarity
+
+Locked 30 December 2026. Work it out with `python tools/cards/rarity.py <live> <all>`.
+
+- `part(n) = 100 - 18 x log10(n + 1)`, never below 0.
+- `score = 3/4 x part(live) + 1/4 x part(all)`, rounded.
+- `live`: GBIF human observations with a photo or video, leaving out our own: `https://api.gbif.org/v1/occurrence/search?taxonKey=<gbif id>&basisOfRecord=HUMAN_OBSERVATION&mediaType=StillImage&mediaType=MovingImage&limit=0`
+- `all`: every GBIF record: `https://api.gbif.org/v1/occurrence/search?taxonKey=<gbif id>&limit=0`
+- 100 is only for a species new to science, once a scientist confirms it is undescribed. Known species stop at 99.
+- Bands: 0-25 Common, 26-50 Uncommon, 51-75 Rare, 76-100 Very rare.
+- Known limits: some photos show dead animals, and cookiecutter photos include bite marks.
+- For comparison: whitetip reef shark 30 (4,903 live, 34,305 all), small-spotted catshark 23 (7,319 live, 544,685 all).
+
 ## Cards
 
-`tools/cards/specs.json` holds each card's text, sprite, rarity and move scores; `tools/cards/extra_sprites.py` has placeholder sprites. Render with:
+`tools/cards/specs.json` holds each card's text, sprite, rarity and move scores; `tools/cards/sprites/` has one PNG sprite per creature. Render with:
 
     PYTHONPATH=../blackfish-edit-system/tools/graphics BLACKFISH_FONTS=path/to/fonts python tools/cards/render_cards.py
 

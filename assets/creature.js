@@ -55,6 +55,7 @@
         </div>
         ${c.description ? `<p style="margin:0;font-size:17px;line-height:1.6;max-width:640px">${e(c.description)}</p>` : '<p class="muted" style="margin:0">Species details coming soon.</p>'}
         ${facts ? `<dl class="facts">${facts}</dl>` : ''}
+        ${c.gbif ? `<p class="muted" style="margin:0;font-size:14px;line-height:1.5;max-width:640px">Rarity is mostly about how rarely an animal is seen alive. When we checked GBIF on ${e(c.gbif.checked)}, this species had ${c.gbif.live === 0 ? 'no photo or video sightings' : `${c.gbif.live.toLocaleString('en-GB')} photo or video sighting${c.gbif.live === 1 ? '' : 's'}`} by other people, and ${c.gbif.all.toLocaleString('en-GB')} records in total.</p>` : ''}
       </div>
     </section>
 
