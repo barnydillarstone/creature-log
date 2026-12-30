@@ -1,39 +1,39 @@
 {
   "sites": {
     "bali-drop-1": {
-      "name": "Off Bali",
+      "name": "Lombok Strait",
       "region": "Indonesia",
-      "lat": -8.6,
+      "lat": -8.5,
       "lng": 115.7,
-      "approx_km": 12
+      "approx_km": 4
     },
     "bali-drop-2": {
-      "name": "Off Bali",
+      "name": "Lombok Strait",
       "region": "Indonesia",
-      "lat": -9.0,
-      "lng": 115.5,
-      "approx_km": 12
+      "lat": -8.6,
+      "lng": 115.6,
+      "approx_km": 4
     },
     "bali-drop-3": {
-      "name": "Off Bali",
+      "name": "Lombok Strait",
       "region": "Indonesia",
-      "lat": -8.2,
+      "lat": -8.6,
       "lng": 115.8,
-      "approx_km": 12
+      "approx_km": 4
     },
     "bali-drop-4": {
-      "name": "Off Bali",
+      "name": "Lombok Strait",
       "region": "Indonesia",
-      "lat": -9.0,
-      "lng": 115.0,
-      "approx_km": 12
+      "lat": -8.4,
+      "lng": 115.8,
+      "approx_km": 4
     },
     "bali-drop-5": {
-      "name": "Off Bali",
+      "name": "Lombok Strait",
       "region": "Indonesia",
-      "lat": -8.0,
-      "lng": 115.3,
-      "approx_km": 12
+      "lat": -8.5,
+      "lng": 115.9,
+      "approx_km": 4
     }
   },
   "creatures": [

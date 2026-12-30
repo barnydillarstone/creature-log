@@ -183,7 +183,7 @@
     $('mapnote').textContent = ids.length ? `Click a pin to filter the cards${ids.some((id) => sites[id].approx_km) ? '. Rough areas only' : ''}` : 'Sites are added as episodes come out';
     if (!drawPins.fitted && ids.length) {
       drawPins.fitted = true;
-      map.fitBounds(ids.map((id) => [sites[id].lat, sites[id].lng]), { padding: [60, 60], maxZoom: 9 });
+      map.fitBounds(ids.map((id) => [sites[id].lat, sites[id].lng]), { padding: [60, 60], maxZoom: 10 });
     }
   }
   $('clearplace').onclick = () => { state.place = null; render(); };

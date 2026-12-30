@@ -13,7 +13,7 @@ Everything comes from `data/creatures.json`.
 - `card`: path to the rendered card PNG in `cards/` (made with `tools/graphics/creature_card.py` in blackfish-edit-system). `null` shows a placeholder card.
 - `rarity`: a number from 0 to 100, or `null` (shows TBC). See "Rarity" below.
 - `gbif`: the two GBIF counts behind the score (`live` and `all`) and the date they were checked.
-- `sighting.site`: an id from `sites`. Each site needs `name`, `region`, `lat` and `lng`. Pins only appear for sites with coordinates. This repo is public, so never put exact drop spots in it: round to 0.1 degrees and set `approx_km`, which draws a dashed circle for the rough area. The current Bali pins are rough stand-ins around the island, not real drop positions.
+- `sighting.site`: an id from `sites`. Each site needs `name`, `region`, `lat` and `lng`. Pins only appear for sites with coordinates. This repo is public, so never put exact drop spots in it: round to 0.1 degrees and set `approx_km`, which draws a dashed circle for the rough area. The current five are spread across the strait north of Nusa Penida, between Bali and Lombok, where Barny says they were all filmed; which pin is which creature is arbitrary.
 - `episode.url`: a YouTube link. Add `&t=123` (seconds) to start at the moment; the creature page embeds it from that point.
 - `inat_observation`: link to our own iNaturalist observation.
 - `sources`: where the description and facts come from. Write descriptions in our own words.
