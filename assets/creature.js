@@ -111,6 +111,15 @@
   if (site && typeof site.lat === 'number') {
     LL.marker([site.lat, site.lng], { icon: LL.divIcon({ className: '', html: '<span class="pin on"><i></i><b>Our sighting</b></span>', iconSize: null }), keyboard: false }).addTo(m);
   }
+  // Zoom to the records when they're all in one part of the world; otherwise keep the world view.
+  let moved = false;
+  m.on('mousedown zoomstart', () => { moved = true; });
+  fetch(`https://api.gbif.org/v2/map/occurrence/density/capabilities.json?taxonKey=${encodeURIComponent(gbif)}`).then((x) => x.json()).then((b) => {
+    if (moved || !b.total) return;
+    const area = LL.latLngBounds([b.minLat, b.minLng], [b.maxLat, b.maxLng]);
+    if (site && typeof site.lat === 'number') area.extend([site.lat, site.lng]);
+    if (area.getEast() - area.getWest() < 180) m.fitBounds(area, { padding: [16, 16], maxZoom: 6, animate: false });
+  }).catch(() => {});
   try {
     const r = await fetch(`https://api.gbif.org/v1/occurrence/search?taxonKey=${encodeURIComponent(gbif)}&hasCoordinate=true&limit=0`).then((x) => x.json());
     const n = r.count || 0;
