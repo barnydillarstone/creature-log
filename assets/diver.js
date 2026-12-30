@@ -16,8 +16,18 @@
     $(p + '-ani').textContent = n.ani;
     if ($(p + '-pw')) $(p + '-pw').textContent = n.pw || '';
   }
-  const norm = (s) => String(s).toLowerCase().replace(/[^a-z]/g, '');
-  const match = (list, text) => list.find((w) => w.toLowerCase() === norm(text)) || null;
+  // "phantom orca", "Phantom-Orca" and "phantomorca" all work. Older names may use words no longer in the
+  // lists, so two typed words always go to the server as they are.
+  function splitName(text) {
+    const parts = String(text).toLowerCase().split(/[^a-z]+/).filter(Boolean);
+    if (parts.length === 2) return parts;
+    const all = parts.join('');
+    for (const a of ADJ) if (all.startsWith(a.toLowerCase())) {
+      const n = ANI.find((w) => w.toLowerCase() === all.slice(a.length));
+      if (n) return [a, n];
+    }
+    return null;
+  }
   const offline = "Can't reach the creature log right now. Try again in a minute.";
 
   async function newName() {
@@ -37,8 +47,6 @@
     show('done');
   }
 
-  $('adjlist').innerHTML = ADJ.map((w) => `<option value="${w}">`).join('');
-  $('anilist').innerHTML = ANI.map((w) => `<option value="${w}">`).join('');
 
   $('reroll').onclick = newName;
   $('choose').onclick = async () => {
@@ -68,22 +76,28 @@
     finish(current, false);
   };
 
-  $('have').onclick = () => { $('enterbox').hidden = false; $('w1').focus(); };
+  // Signing in and getting a new name share this panel; show one at a time.
+  $('have').onclick = () => {
+    const on = $('step-pick').classList.toggle('signing');
+    $('enterbox').hidden = !on;
+    $('pick-h').textContent = on ? 'Sign in' : 'Get your Diver Name';
+    $('have').textContent = on ? 'I need a Diver Name' : 'I already have a Diver Name';
+    if (on) $('namein').focus();
+  };
   $('load').onclick = async () => {
-    const adj = match(ADJ, $('w1').value), ani = match(ANI, $('w2').value), pw = $('pwin').value.trim();
+    const name = splitName($('namein').value), pw = $('pwin').value.trim();
     const err = (t) => { $('enter-err').textContent = t; };
-    if (!adj) return err("We don't know that first word. Check the spelling.");
-    if (!ani) return err("We don't know that second word. Check the spelling.");
+    if (!name) return err('Type both words of your Diver Name, like Phantom Orca.');
     if (!/^\d{4}$/.test(pw)) return err('Your password is 4 numbers.');
     let r;
-    try { r = await LogAPI.signIn(adj, ani, pw); } catch (e) { return err(offline); }
-    if (r.status === 'wrong') return err("That name and password don't match. Check them and try again.");
+    try { r = await LogAPI.signIn(name[0], name[1], pw); } catch (e) { return err(offline); }
+    if (r.status === 'wrong') return err("That name and password don't match. Check the spelling and try again.");
     if (r.status === 'locked') return err('Too many tries. Wait an hour, then try again.');
     if (r.status !== 'ok') return err(offline);
     err('');
     finish({ adj: r.adj, ani: r.ani, token: r.token }, true);
   };
-  for (const id of ['w1', 'w2', 'pwin']) $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') $('load').click(); });
+  for (const id of ['namein', 'pwin']) $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') $('load').click(); });
 
   // Already signed in on this device? Go straight to the welcome screen.
   (async () => {
