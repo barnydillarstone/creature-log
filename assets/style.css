@@ -146,3 +146,11 @@ main.wrap-in { display: flex; flex-direction: column; gap: 16px; }
 @media (max-width: 600px) { #account { margin-left: 0; } .me { gap: 12px; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } .me .panel { padding: 14px; } .diver-name { font-size: 26px; } .score { font-size: 48px; } }
 
 .face picture { display: contents; }
+
+/* First-visit tips. One slow pulse every 1.4 s, well under three flashes a second. */
+.pulse { outline: 4px solid var(--red); outline-offset: 4px; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { outline-color: rgba(224, 65, 58, .15); } }
+.tip { position: absolute; z-index: 1100; width: min(340px, calc(100vw - 24px)); background: var(--panel); border: 2px solid var(--red); padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 28px rgba(0, 0, 0, .7); }
+.tip p { margin: 0; font-size: 16px; line-height: 1.5; }
+.tip .row { display: flex; gap: 10px; justify-content: flex-end; }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }

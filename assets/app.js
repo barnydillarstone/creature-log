@@ -213,5 +213,51 @@
 
   fillFamilies();
   render();
-  if (location.hash === '#code' && me.name) { $('code').focus(); $('codeform').scrollIntoView({ block: 'center' }); }
+  // First visit after signing up (no cards yet): three quick tips, once per device.
+  const TIPS = [
+    ['codebox', 'Found a code in a video? Type it in here and press Unlock.'],
+    ['grid', 'Every ??? is a creature to find. Each code unlocks its card and adds to your score.'],
+    ['grid', 'Seen one before? Later videos hide a new code. The second one turns your card gold, and the third turns it shiny!'],
+  ];
+  const seen = { get: () => { try { return localStorage.getItem('blackfish-tips'); } catch (e) { return '1'; } }, set: () => { try { localStorage.setItem('blackfish-tips', '1'); } catch (e) {} } };
+  function tips() {
+    const box = document.createElement('div');
+    box.className = 'tip'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Quick tips');
+    box.innerHTML = '<div class="label"></div><p aria-live="polite"></p><div class="row"><button class="btn" data-skip>Skip</button><button class="btn primary" data-next>Next</button></div>';
+    document.body.append(box);
+    let i = 0, target = null;
+    const place = () => {
+      const r = target.getBoundingClientRect(), w = box.offsetWidth;
+      const max = document.documentElement.clientWidth - w - 12;
+      box.style.left = `${Math.max(12, Math.min(max, r.left + r.width / 2 - w / 2))}px`;
+      box.style.top = `${TIPS[i][0] === 'grid' ? r.top + scrollY - box.offsetHeight - 14 : r.bottom + scrollY + 14}px`;
+    };
+    const show = () => {
+      if (target) target.classList.remove('pulse');
+      target = $(TIPS[i][0]); if (TIPS[i][0] === 'grid') target = target.querySelector('.slot') || target;
+      target.classList.add('pulse');
+      box.querySelector('.label').textContent = `TIP ${i + 1} OF ${TIPS.length}`;
+      box.querySelector('p').textContent = TIPS[i][1];
+      box.querySelector('[data-next]').textContent = i === TIPS.length - 1 ? 'Got it' : 'Next';
+      box.querySelector('[data-skip]').hidden = i === TIPS.length - 1;
+      place();
+      box.scrollIntoView({ block: 'center' });
+      box.querySelector('[data-next]').focus({ preventScroll: true });
+    };
+    const end = () => {
+      target.classList.remove('pulse'); box.remove(); removeEventListener('resize', place); document.removeEventListener('keydown', esc);
+      seen.set(); $('codebox').scrollIntoView({ block: 'center' }); hint();
+    };
+    const esc = (e) => { if (e.key === 'Escape') end(); };
+    box.querySelector('[data-next]').onclick = () => { if (++i < TIPS.length) show(); else end(); };
+    box.querySelector('[data-skip]').onclick = end;
+    addEventListener('resize', place); document.addEventListener('keydown', esc);
+    show();
+  }
+  // Until the first card, the code box keeps pulsing; it stops as soon as they use it.
+  const hint = () => { if (me.name && !me.owned.size) $('codebox').classList.add('pulse'); };
+  $('code').addEventListener('focus', () => $('codebox').classList.remove('pulse'));
+  const first = me.name && !me.owned.size && !seen.get();
+  if (first) tips(); else hint();
+  if (!first && location.hash === '#code' && me.name) { $('code').focus(); $('codeform').scrollIntoView({ block: 'center' }); }
 })();
