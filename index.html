@@ -6,7 +6,7 @@
 <title>Creature log · BlackFish</title>
 <meta name="description" content="Every deep-sea creature BlackFish has found on camera, with links to the video and the scientific records.">
 <link rel="stylesheet" href="assets/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/style.css?v=20261230c">
+<link rel="stylesheet" href="assets/style.css?v=20261230d">
 </head>
 <body>
 <div class="wrap">
@@ -16,12 +16,45 @@
       <h1>Creature log</h1>
       <p>Every creature we've found on camera, and the ones we're still hunting.</p>
     </div>
-    <div id="who"></div>
+    <a class="btn" id="account" href="account.html" hidden>Account</a>
     <div class="tabs" role="tablist" aria-label="Creature list">
       <button class="btn tab" role="tab" id="tab-found" aria-selected="true">Found</button>
       <button class="btn tab" role="tab" id="tab-hit" aria-selected="false" hidden>Hitlist</button>
     </div>
   </header>
+
+  <section class="panel join" id="join" hidden>
+    <div>
+      <h2>Collect the cards</h2>
+      <p>Find the 4-character code in a BlackFish video and enter it here to unlock that creature. All you need is a Diver Name. No email.</p>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="diver.html">Get a Diver Name</a>
+      <a class="btn" href="diver.html#signin">Sign in</a>
+    </div>
+  </section>
+  <section class="panel" id="offline" hidden>
+    <p>We can't reach your cards right now, so they're all showing as locked. Nothing is lost. Try again in a minute.</p>
+  </section>
+  <section class="me" id="me" hidden aria-label="Your log">
+    <div class="panel">
+      <div class="label">DIVER</div>
+      <div class="diver-name" id="who"></div>
+      <div class="label" id="mine"></div>
+    </div>
+    <div class="panel">
+      <div class="label">TOTAL SCORE</div>
+      <div class="score" id="score"></div>
+    </div>
+    <div class="panel">
+      <label class="label" for="code">ENTER A CODE</label>
+      <form class="codeform" id="codeform">
+        <input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="AB3K">
+        <button class="btn primary" type="submit">Unlock</button>
+      </form>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </div>
+  </section>
 
   <section class="mapbox" id="mapbox" aria-label="Map of sites">
     <div id="map"></div>
@@ -56,9 +89,9 @@
 <footer class="foot"><a href="privacy.html">Privacy</a></footer>
 </div>
 <script src="assets/leaflet/leaflet.js"></script>
-<script src="assets/config.js?v=20261230c"></script>
-<script src="assets/api.js?v=20261230c"></script>
-<script src="assets/common.js?v=20261230c"></script>
-<script src="assets/app.js?v=20261230c"></script>
+<script src="assets/config.js?v=20261230d"></script>
+<script src="assets/api.js?v=20261230d"></script>
+<script src="assets/common.js?v=20261230d"></script>
+<script src="assets/app.js?v=20261230d"></script>
 </body>
 </html>

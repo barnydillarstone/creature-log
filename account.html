@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account · BlackFish creature log</title>
+<link rel="stylesheet" href="assets/style.css?v=20261230d">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <a class="brand" href="./">BLACKFISH</a>
+      <h1>Account</h1>
+      <p><a href="./">← Back to the creature log</a></p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap-in" hidden>
+    <section class="panel">
+      <div class="label">DIVER</div>
+      <div class="diver-name" id="who"></div>
+      <p>You'll need your Diver Name and password to sign back in.</p>
+      <div><button class="btn" id="signout">Sign out</button></div>
+    </section>
+
+    <section class="panel" aria-labelledby="del-h">
+      <h2 id="del-h" style="margin:0">Delete my account</h2>
+      <p style="margin:0">This removes your Diver Name, password and every card you've collected. It can't be undone.</p>
+      <div><button class="btn" id="del">Delete my account</button></div>
+      <div id="delask" hidden>
+        <p style="margin:0 0 12px"><strong>Are you sure?</strong> Your cards will be gone for good.</p>
+        <div class="codeform"><button class="btn primary" id="delno">Keep my account</button><button class="btn" id="delyes">Yes, delete it</button></div>
+      </div>
+      <div class="msg" id="delmsg" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <section class="panel" id="gone" hidden>
+    <h2 style="margin:0" tabindex="-1" id="gone-h">Your account has been deleted</h2>
+    <p style="margin:0">Your Diver Name, password and cards are gone. You can start again whenever you like.</p>
+    <a class="btn primary" href="./">Back to the creature log</a>
+  </section>
+
+  <section class="panel" id="out" hidden>
+    <h2>You're not signed in</h2>
+    <p>Get a Diver Name to start collecting cards, or sign in with the one you have.</p>
+    <div><a class="btn primary" href="diver.html">Get or enter a Diver Name</a></div>
+  </section>
+<footer class="foot"><a href="privacy.html">Privacy</a></footer>
+</div>
+<script src="assets/config.js?v=20261230d"></script>
+<script src="assets/api.js?v=20261230d"></script>
+<script src="assets/account.js?v=20261230d"></script>
+</body>
+</html>

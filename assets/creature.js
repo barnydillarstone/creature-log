@@ -14,7 +14,7 @@
         <div class="card"><div class="face">${CL.locked(c)}</div></div>
         <div class="info"><h1>Not collected yet</h1>
           <p style="margin:0;font-size:17px;line-height:1.6;max-width:560px">Find this creature's code in the video and enter it in your log to unlock its card and page.</p>
-          <div><a class="btn primary" href="${me.signedIn ? 'log.html' : 'diver.html'}">${me.signedIn ? 'Enter a code' : 'Get a Diver Name'}</a></div>
+          <div><a class="btn primary" href="${me.signedIn ? './#code' : 'diver.html'}">${me.signedIn ? 'Enter a code' : 'Get a Diver Name'}</a></div>
         </div></section>`;
       return;
     }

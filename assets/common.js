@@ -49,7 +49,7 @@ const CL = (() => {
     try {
       const r = await LogAPI.myLog(s.token);
       if (r.status !== 'ok') { LogAPI.setSession(null); return { owned: new Set(), signedIn: false }; }
-      return { owned: new Set(r.cards.map((x) => x.slug)), signedIn: true, name: `${r.adj} ${r.ani}` };
+      return { owned: new Set(r.cards.map((x) => x.slug)), signedIn: true, name: `${r.adj} ${r.ani}`, points: r.cards.reduce((a, x) => a + (x.points || 0), 0) };
     } catch (e) { return { owned: new Set(), signedIn: true, offline: true }; }
   }
 

@@ -43,7 +43,9 @@ The card shows a short name if the full one does not fit (e.g. LONGNOSE SPURDOG)
 
 ## Files
 
-- `index.html`, `assets/app.js`: search, filters, map, flip cards.
+- `index.html`, `assets/app.js`: the creature log. Score and code entry when signed in, sign-up when not, then map, filters and flip cards.
+- `account.html`, `assets/account.js`: sign out and delete account. `log.html` only redirects old links.
+- The old version with a separate My log page is commit `3ef5d62`. To bring it back: `git checkout 3ef5d62 -- '*.html' assets`, delete `account.html` and `assets/account.js`, then commit.
 - `creature.html`, `assets/creature.js`: one page per creature (`creature.html?id=...`).
 - `assets/common.js`, `assets/style.css`: shared code and styles.
 

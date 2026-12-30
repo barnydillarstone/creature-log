@@ -3,95 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My log · BlackFish</title>
-<link rel="stylesheet" href="assets/style.css?v=20261230c">
-<style>
-  .me { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-  .panel { background: var(--panel); border: 2px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-  .who { font-family: var(--display); font-size: 40px; line-height: 1; text-transform: uppercase; }
-  .score { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--yellow); }
-  .codeform { display: flex; gap: 12px; flex-wrap: wrap; }
-  .codeform input { flex: 1 1 140px; text-transform: uppercase; font-family: var(--display); font-size: 32px; letter-spacing: 8px; text-align: center; max-width: 220px; }
-  .msg { font-family: var(--pixel); font-size: 13px; min-height: 20px; }
-  .msg.ok { color: var(--yellow); } .msg.bad { color: var(--red); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px; }
-  .slot { background: var(--panel); border: 2px solid var(--line); aspect-ratio: 5 / 7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; }
-  .slot img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
-  .slot.got { padding: 0; border-color: var(--yellow); }
-  .slot .q { font-family: var(--display); font-size: 96px; line-height: 1; color: var(--line); }
-  .slot .hint { font-family: var(--pixel); font-size: 12px; color: var(--muted); }
-  .slot.new { animation: pop .5s steps(4); }
-  @keyframes pop { from { transform: scale(.8); } to { transform: scale(1); } }
-  @media (prefers-reduced-motion: reduce) { .slot.new { animation: none; } }
-  @media (max-width: 700px) { .me { grid-template-columns: minmax(0, 1fr); } .who { font-size: 32px; } }
-</style>
+<title>Creature log · BlackFish</title>
+<!-- My log is now part of the main page. This keeps old links working. -->
+<meta http-equiv="refresh" content="0; url=./#code">
 </head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <div>
-      <a class="brand" href="./">BLACKFISH</a>
-      <h1>My log</h1>
-      <p>Find the 4-character code in a BlackFish video and type it in to collect that creature's card.</p>
-    </div>
-    <button class="btn" id="signout" hidden>Sign out</button>
-  </header>
-
-  <main id="main" hidden>
-    <section class="me">
-      <div class="panel">
-        <div class="label">DIVER</div>
-        <div class="who" id="who"></div>
-        <div class="label" id="count"></div>
-      </div>
-      <div class="panel">
-        <div class="label">TOTAL SCORE</div>
-        <div class="score" id="score"></div>
-      </div>
-    </section>
-
-    <section class="panel" style="margin-top:16px" aria-labelledby="code-h">
-      <h2 id="code-h" style="margin:0">Enter a code</h2>
-      <form class="codeform" id="codeform">
-        <label class="visually-hidden" for="code">4-character code</label>
-        <input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="AB3K">
-        <button class="btn primary" type="submit">Unlock</button>
-      </form>
-      <div class="msg" id="msg" aria-live="polite"></div>
-    </section>
-
-    <section style="margin-top:24px" aria-labelledby="cards-h">
-      <h2 id="cards-h">Cards</h2>
-      <div class="grid" id="grid"></div>
-    </section>
-
-    <section class="panel" style="margin-top:32px" aria-labelledby="del-h">
-      <h2 id="del-h" style="margin:0">Delete my account</h2>
-      <p style="margin:0">This removes your Diver Name, password and every card you've collected. It can't be undone.</p>
-      <div><button class="btn" id="del">Delete my account</button></div>
-      <div id="delask" hidden>
-        <p style="margin:0 0 12px"><strong>Are you sure?</strong> Your cards will be gone for good.</p>
-        <div class="codeform"><button class="btn primary" id="delno">Keep my account</button><button class="btn" id="delyes">Yes, delete it</button></div>
-      </div>
-      <div class="msg" id="delmsg" aria-live="polite"></div>
-    </section>
-  </main>
-
-  <section class="panel" id="gone" hidden>
-    <h2 style="margin:0" tabindex="-1" id="gone-h">Your account has been deleted</h2>
-    <p style="margin:0">Your Diver Name, password and cards are gone. You can start again whenever you like.</p>
-    <a class="btn primary" href="./">Back to the creature log</a>
-  </section>
-
-  <section class="panel" id="out" hidden>
-    <h2 style="margin:0">You're not signed in</h2>
-    <p style="margin:0">Get a Diver Name to start collecting cards, or sign in with the one you have.</p>
-    <a class="btn primary" href="diver.html">Get or enter a Diver Name</a>
-  </section>
-<footer class="foot"><a href="privacy.html">Privacy</a></footer>
-</div>
-<script src="assets/config.js?v=20261230c"></script>
-<script src="assets/api.js?v=20261230c"></script>
-<script src="assets/log.js?v=20261230c"></script>
-</body>
+<body><p><a href="./#code">Go to the creature log</a></p></body>
 </html>

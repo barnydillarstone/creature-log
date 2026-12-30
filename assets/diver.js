@@ -96,5 +96,6 @@
       } catch (e) {}
     }
     newName();
+    if (location.hash === '#signin') $('have').click();
   })();
 })();

@@ -122,3 +122,25 @@ footer.src { border-top: 2px solid var(--rule); padding-top: 16px; font-size: 12
 
 .foot { margin-top: 48px; border-top: 2px solid var(--rule); padding: 20px 0 8px; font-size: 14px; color: var(--muted); display: flex; gap: 20px; flex-wrap: wrap; }
 .foot a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+
+main.wrap-in { display: flex; flex-direction: column; gap: 16px; }
+/* Your log, at the top of the main page */
+.panel { background: var(--panel); border: 2px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.panel p { margin: 0; }
+.panel h2 { margin: 0; }
+.join { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; border-color: var(--yellow); }
+.join > div:first-child { flex: 1 1 380px; display: flex; flex-direction: column; gap: 8px; }
+.join .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.me { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) minmax(0, 1.4fr); gap: 16px; }
+.diver-name { font-family: var(--display); font-size: 40px; line-height: 1; text-transform: uppercase; overflow-wrap: break-word; }
+.score { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--yellow); }
+.codeform { display: flex; gap: 12px; flex-wrap: wrap; }
+.codeform input { flex: 1 1 140px; min-width: 0; text-transform: uppercase; font-family: var(--display); font-size: 32px; letter-spacing: 8px; text-align: center; max-width: 220px; }
+.msg { font-family: var(--pixel); font-size: 13px; min-height: 20px; }
+.msg.ok { color: var(--yellow); } .msg.bad { color: var(--red); }
+.slot.new { animation: pop .5s steps(4); scroll-margin: 24px; }
+@keyframes pop { from { transform: scale(.8); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .slot.new { animation: none; } }
+@media (max-width: 860px) { .me { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .me .panel:last-child { grid-column: 1 / -1; } }
+#account { margin-left: auto; }
+@media (max-width: 600px) { #account { margin-left: 0; } .me { gap: 12px; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } .me .panel { padding: 14px; } .diver-name { font-size: 26px; } .score { font-size: 48px; } }

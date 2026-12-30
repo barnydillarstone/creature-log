@@ -3,13 +3,22 @@
   const state = { tab: 'found', q: '', fam: 'all', rar: 'all', place: null, flipped: new Set() };
   let data;
   try { data = await CL.load(); } catch (e) { $('grid').innerHTML = '<div class="empty">Could not load the creature log. Try refreshing.</div>'; return; }
-  const me = await CL.collected();
+  let me = await CL.collected();
   // A found creature is only shown in full to visitors who have collected its card.
   const isLocked = (c) => c.status === 'found' && !me.owned.has(c.id);
-  const who = $('who');
-  if (who) who.innerHTML = me.signedIn && me.name
-    ? `<a class="btn primary" href="log.html">My log · ${CL.esc(me.name)}</a>`
-    : `<a class="btn primary" href="diver.html">Get a Diver Name</a>`;
+  let fresh = null;   // the card just unlocked
+  function paintMe() {
+    const found = (data.creatures || []).filter((c) => c.status === 'found');
+    $('me').hidden = !(me.signedIn && me.name);
+    $('account').hidden = !me.signedIn;
+    $('offline').hidden = !me.offline;
+    $('join').hidden = me.signedIn;
+    if (!me.name) return;
+    $('who').textContent = me.name;
+    $('score').textContent = me.points;
+    $('mine').textContent = `${found.filter((c) => me.owned.has(c.id)).length} of ${found.length} cards collected`;
+  }
+  paintMe();
   const sites = data.sites || {};
   const all = data.creatures || [];
   const pool = () => all.filter((c) => c.status === state.tab);
@@ -54,12 +63,12 @@
   function card(c) {
     if (isLocked(c)) return `<div class="slot">
       <div class="flip"><div class="inner"><div class="face">${CL.locked(c)}</div></div></div>
-      <div class="row"><a class="btn primary" href="${me.signedIn ? 'log.html' : 'diver.html'}">${me.signedIn ? 'Enter a code' : 'Get a Diver Name to collect'}</a></div>
+      <div class="row"><a class="btn primary" href="${me.signedIn ? '#code' : 'diver.html'}">${me.signedIn ? 'Enter a code' : 'Get a Diver Name to collect'}</a></div>
     </div>`;
     const L = CL.links(c);
     const found = c.status === 'found';
     const flipped = state.flipped.has(c.id);
-    return `<div class="slot${flipped ? ' flipped' : ''}">
+    return `<div class="slot${flipped ? ' flipped' : ''}${c.id === fresh ? ' new' : ''}">
       <div class="flip"><div class="inner">
         <div class="face" aria-hidden="${flipped}">${CL.front(c)}</div>
         <div class="face back" aria-hidden="${!flipped}">
@@ -92,13 +101,42 @@
     drawPins();
   }
   $('grid').addEventListener('click', (e) => {
+    if (me.signedIn && e.target.closest('a[href="#code"]')) { e.preventDefault(); $('code').focus(); $('codeform').scrollIntoView({ block: 'center' }); return; }
     const b = e.target.closest('[data-flip]');
     if (!b) return;
+    fresh = null;
     const id = b.dataset.flip;
     state.flipped.has(id) ? state.flipped.delete(id) : state.flipped.add(id);
     render();
     const again = document.querySelector(`[data-flip="${CSS.escape(id)}"]`);
     if (again) again.focus();
+  });
+
+  // Unlocking a card
+  const say = (cls, text) => { $('msg').className = `msg ${cls}`; $('msg').textContent = text; };
+  $('codeform').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const code = $('code').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const session = LogAPI.getSession();
+    if (!session) { location.reload(); return; }
+    if (!/^[A-Z0-9]{4}$/.test(code)) { say('bad', 'Codes are 4 letters and numbers.'); return; }
+    let r;
+    try { r = await LogAPI.unlock(session.token, code); } catch (err) { say('bad', "Can't reach the creature log right now."); return; }
+    const name = (slug) => (all.find((c) => c.id === slug) || {}).name || 'a creature';
+    if (r.status === 'ok') {
+      say('ok', `New card: ${name(r.slug)}!`);
+      $('code').value = ''; $('code').blur();
+      const now = await CL.collected();
+      if (now.name) me = now; else me.owned.add(r.slug);
+      fresh = r.slug;
+      paintMe();
+      state.tab = 'found'; $('reset').click();   // clear filters so the new card is on screen
+      const el = document.querySelector('.slot.new');
+      if (el) el.scrollIntoView({ block: 'center' });
+    } else if (r.status === 'already') say('ok', `You already have ${name(r.slug)}.`);
+    else if (r.status === 'locked') say('bad', 'Too many wrong codes. Try again in an hour.');
+    else if (r.status === 'signed_out') { LogAPI.setSession(null); location.reload(); }
+    else say('bad', "That code doesn't match any card. Check the video again.");
   });
 
   // Map
@@ -171,4 +209,5 @@
 
   fillFamilies();
   render();
+  if (location.hash === '#code' && me.name) { $('code').focus(); $('codeform').scrollIntoView({ block: 'center' }); }
 })();
