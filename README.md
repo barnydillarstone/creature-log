@@ -41,9 +41,9 @@ Locked 30 December 2026. Work it out with `python tools/cards/rarity.py <live> <
 
 The card shows a short name if the full one does not fit (e.g. LONGNOSE SPURDOG); the site uses the full name.
 
-### Shiny cards
+### Card levels
 
-Every creature can have a shiny version, unlocked by a second code hidden on screen during its section of the video. `render_cards.py` makes `cards/shiny/<name>.webp` (animated) and `.png` (still). Set `"shiny": true` in `creatures.json`. Shinies are worth no extra points.
+A card's level is how many different videos the diver has found that creature in: 1 = normal, 2 = gold, 3 or more = shiny. Every video a creature appears in has its own code: shown on the card reveal the first time, hidden small on screen after that. Codes work in any order. Levels add no extra points. `render_cards.py` makes `cards/gold/` and `cards/shiny/`, each with an animated `.webp` and a still `.png`.
 
 ## Files
 
