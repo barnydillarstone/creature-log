@@ -4,14 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My log · BlackFish</title>
-<link rel="stylesheet" href="assets/style.css?v=20261230b">
+<link rel="stylesheet" href="assets/style.css?v=20261230c">
 <style>
   .me { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .panel { background: var(--panel); border: 2px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
   .who { font-family: var(--display); font-size: 40px; line-height: 1; text-transform: uppercase; }
-  .lvl { font-family: var(--display); font-size: 34px; line-height: 1; color: var(--yellow); }
-  .bar { height: 16px; background: var(--field); border: 2px solid var(--line); }
-  .bar i { display: block; height: 100%; background: var(--yellow); width: 0; }
+  .score { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--yellow); }
   .codeform { display: flex; gap: 12px; flex-wrap: wrap; }
   .codeform input { flex: 1 1 140px; text-transform: uppercase; font-family: var(--display); font-size: 32px; letter-spacing: 8px; text-align: center; max-width: 220px; }
   .msg { font-family: var(--pixel); font-size: 13px; min-height: 20px; }
@@ -47,10 +45,8 @@
         <div class="label" id="count"></div>
       </div>
       <div class="panel">
-        <div class="label">LEVEL</div>
-        <div class="lvl" id="lvl"></div>
-        <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
-        <div class="label" id="next"></div>
+        <div class="label">TOTAL SCORE</div>
+        <div class="score" id="score"></div>
       </div>
     </section>
 
@@ -94,8 +90,8 @@
   </section>
 <footer class="foot"><a href="privacy.html">Privacy</a></footer>
 </div>
-<script src="assets/config.js?v=20261230b"></script>
-<script src="assets/api.js?v=20261230b"></script>
-<script src="assets/log.js?v=20261230b"></script>
+<script src="assets/config.js?v=20261230c"></script>
+<script src="assets/api.js?v=20261230c"></script>
+<script src="assets/log.js?v=20261230c"></script>
 </body>
 </html>

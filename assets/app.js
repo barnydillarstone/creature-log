@@ -57,7 +57,6 @@
       <div class="row"><a class="btn primary" href="${me.signedIn ? 'log.html' : 'diver.html'}">${me.signedIn ? 'Enter a code' : 'Get a Diver Name to collect'}</a></div>
     </div>`;
     const L = CL.links(c);
-    const site = siteOf(c);
     const found = c.status === 'found';
     const flipped = state.flipped.has(c.id);
     return `<div class="slot${flipped ? ' flipped' : ''}">
@@ -68,11 +67,10 @@
           <dl class="kv">
             <dt>Family</dt><dd>${CL.esc(CL.tbc(c.family))}</dd>
             <dt>Rarity</dt><dd>${typeof c.rarity === 'number' ? c.rarity + ' / 100' : 'TBC'}</dd>
-            <dt>Site</dt><dd>${CL.esc(site ? site.name : 'TBC')}</dd>
-            <dt>${found ? 'Seen in' : 'Status'}</dt><dd>${CL.esc(found ? (c.episode ? c.episode.title : 'TBC') : 'Not found yet')}</dd>
+            ${found ? '' : '<dt>Status</dt><dd>Not found yet</dd>'}
           </dl>
           <div class="links">
-            ${found ? CL.linkRow(L.youtube, 'Watch the moment', 'red', '▶') : ''}
+            ${found ? CL.linkRow(L.youtube, 'Watch the moment', 'red', '▶', c.episode ? c.episode.title : '') : ''}
             ${CL.linkRow(L.iucn, 'IUCN Red List')}
             ${found && L.inatObs ? CL.linkRow(L.inatObs, 'Our iNaturalist record') : CL.linkRow(L.inatSpecies, 'Species on iNaturalist')}
           </div>

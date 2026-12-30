@@ -24,9 +24,9 @@ const CL = (() => {
     };
   }
 
-  function linkRow(url, label, cls = '', icon = '↗') {
+  function linkRow(url, label, cls = '', icon = '↗', sub = '') {
     if (!url) return `<span>${esc(label)} <small>soon</small></span>`;
-    return `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} <span aria-hidden="true">${icon}</span></a>`;
+    return `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener"><span>${esc(label)}${sub ? `<small>${esc(sub)}</small>` : ''}</span> <span aria-hidden="true">${icon}</span></a>`;
   }
 
   // A card the visitor hasn't collected yet: same frame, nothing given away.
@@ -36,7 +36,7 @@ const CL = (() => {
       <div class="nm">???</div>
       <div class="sci">Not collected yet</div>
       <div class="sprite">?</div>
-      <div class="desc">Find the code in ${esc(c.episode && c.episode.title ? c.episode.title : 'the video')} and enter it in your log to unlock this card.</div>
+      <div class="desc">Find the code in ${esc(c.episode && c.episode.url ? c.episode.title : 'the next video')} and enter it in your log to unlock this card.</div>
       <div class="foot">BLACKFISH</div>
     </div>`;
   }

@@ -1,12 +1,7 @@
-// My log: shows the diver's collected cards, level and code entry.
+// My log: shows the diver's collected cards, total score and code entry.
 (() => {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  // Levels by total points (each card is worth its rarity score, minimum 10).
-  const LEVELS = [
-    { name: 'Snorkeller', at: 0 }, { name: 'Open Water', at: 40 }, { name: 'Reef Diver', at: 120 },
-    { name: 'Wall Diver', at: 200 }, { name: 'Deep Diver', at: 300 }, { name: 'Abyssal', at: 450 },
-  ];
   let session = LogAPI.getSession();
   let creatures = [];
   let got = new Map();
@@ -14,11 +9,7 @@
 
   function render() {
     const pts = [...got.values()].reduce((a, c) => a + (c.points || 0), 0);
-    let i = 0; while (i + 1 < LEVELS.length && pts >= LEVELS[i + 1].at) i++;
-    const lv = LEVELS[i], nx = LEVELS[i + 1];
-    $('lvl').textContent = lv.name;
-    $('barfill').style.width = nx ? `${Math.round(100 * (pts - lv.at) / (nx.at - lv.at))}%` : '100%';
-    $('next').textContent = nx ? `${pts} points. ${nx.at - pts} more to ${nx.name}.` : `${pts} points. Top level.`;
+    $('score').textContent = pts;
     const season = creatures.filter((c) => c.status === 'found');
     $('count').textContent = `${season.filter((c) => got.has(c.id)).length} of ${season.length} cards collected`;
     $('grid').innerHTML = season.map((c) => got.has(c.id)
