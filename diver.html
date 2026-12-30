@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get your Diver Name · BlackFish</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Silkscreen:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261221a">
+<link rel="stylesheet" href="assets/style.css?v=20261230a">
 <style>
   .diver { max-width: 640px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
   .panel { background: var(--panel); border: 2px solid var(--line); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
@@ -51,6 +48,7 @@
     <section class="panel" id="step-pick" aria-labelledby="pick-h">
       <h2 id="pick-h">Get your Diver Name</h2>
       <p class="muted" style="margin:0">This is your name in the creature log. Don't like it? Get a new one. You'll get a secret password on the next screen.</p>
+      <p class="muted small" style="margin:0">We never ask for your real name or email. <a href="privacy.html">What we save about you</a></p>
       <div class="namebox" aria-live="polite">
         <div class="tag">DIVER NAME</div>
         <div><span class="adj" id="n-adj"></span></div>
@@ -117,10 +115,11 @@
       <a class="btn primary" href="log.html">Open my log</a>
     </section>
   </main>
+<footer class="foot"><a href="privacy.html">Privacy</a></footer>
 </div>
-<script src="assets/config.js?v=20261221a"></script>
-<script src="assets/api.js?v=20261221a"></script>
-<script src="assets/names.js?v=20261221a"></script>
-<script src="assets/diver.js?v=20261221a"></script>
+<script src="assets/config.js?v=20261230a"></script>
+<script src="assets/api.js?v=20261230a"></script>
+<script src="assets/names.js?v=20261230a"></script>
+<script src="assets/diver.js?v=20261230a"></script>
 </body>
 </html>

@@ -20,6 +20,7 @@ const LogAPI = (() => {
     myLog: (token) => rpc('my_log', { p_token: token }),
     unlock: (token, code) => rpc('unlock', { p_token: token, p_code: code }),
     signOut: (token) => rpc('sign_out', { p_token: token }),
+    deleteAccount: (token) => rpc('delete_account', { p_token: token }),
     getSession, setSession,
   };
 })();

@@ -1,3 +1,9 @@
+/* Fonts are served from this site, so no font company sees visitors. */
+@font-face { font-family: 'Inter'; font-weight: 400; font-display: swap; src: url('fonts/inter-latin-400.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; font-display: swap; src: url('fonts/inter-latin-600.woff2') format('woff2'); }
+@font-face { font-family: 'Silkscreen'; font-weight: 400; font-display: swap; src: url('fonts/silkscreen-latin-400.woff2') format('woff2'); }
+@font-face { font-family: 'Silkscreen'; font-weight: 700; font-display: swap; src: url('fonts/silkscreen-latin-700.woff2') format('woff2'); }
+@font-face { font-family: 'Jersey 10'; font-weight: 400; font-display: swap; src: url('fonts/jersey-10-latin-400.woff2') format('woff2'); }
 :root {
   --bg: #0d0908; --panel: #140f0e; --field: #1a1312; --line: #3a302d; --rule: #2c2422;
   --text: #efe6d8; --muted: #b3a89f; --dim: #8a807a;
@@ -112,3 +118,6 @@ footer.src { border-top: 2px solid var(--rule); padding-top: 16px; font-size: 12
 
 .recmap { width: 100%; height: 260px; border: 2px solid var(--line); background: var(--sea); }
 .recmap .pin b { display: block; }
+
+.foot { margin-top: 48px; border-top: 2px solid var(--rule); padding: 20px 0 8px; font-size: 14px; color: var(--muted); display: flex; gap: 20px; flex-wrap: wrap; }
+.foot a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }

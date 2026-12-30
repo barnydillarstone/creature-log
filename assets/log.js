@@ -67,5 +67,18 @@
     LogAPI.setSession(null); location.href = 'diver.html';
   };
 
+  const ask = (on) => { $('delask').hidden = !on; $('del').hidden = on; (on ? $('delno') : $('del')).focus(); };
+  $('del').onclick = () => { $('delmsg').textContent = ''; ask(true); };
+  $('delno').onclick = () => ask(false);
+  $('delyes').onclick = async () => {
+    const b = $('delyes'); b.disabled = true; let r = null;
+    try { r = await LogAPI.deleteAccount(session.token); } catch (e) { /* shown below */ }
+    b.disabled = false;
+    if (!r) { $('delmsg').className = 'msg bad'; $('delmsg').textContent = "That didn't work, so your account is still here. Try again in a minute."; return; }
+    LogAPI.setSession(null);
+    if (r.status === 'signed_out') { location.reload(); return; }
+    $('main').hidden = true; $('signout').hidden = true; $('gone').hidden = false; $('gone-h').focus();
+  };
+
   load();
 })();
