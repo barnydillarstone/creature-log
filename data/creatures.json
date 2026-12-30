@@ -1,34 +1,39 @@
 {
   "sites": {
     "bali-drop-1": {
-      "name": "Bali drop 1",
+      "name": "Off Bali",
       "region": "Indonesia",
-      "lat": -8.62,
-      "lng": 115.66
+      "lat": -8.6,
+      "lng": 115.7,
+      "approx_km": 12
     },
     "bali-drop-2": {
-      "name": "Bali drop 2",
+      "name": "Off Bali",
       "region": "Indonesia",
-      "lat": -8.7,
-      "lng": 115.71
+      "lat": -9.0,
+      "lng": 115.5,
+      "approx_km": 12
     },
     "bali-drop-3": {
-      "name": "Bali drop 3",
+      "name": "Off Bali",
       "region": "Indonesia",
-      "lat": -8.79,
-      "lng": 115.73
+      "lat": -8.2,
+      "lng": 115.8,
+      "approx_km": 12
     },
     "bali-drop-4": {
-      "name": "Bali drop 4",
+      "name": "Off Bali",
       "region": "Indonesia",
-      "lat": -8.88,
-      "lng": 115.68
+      "lat": -9.0,
+      "lng": 115.0,
+      "approx_km": 12
     },
     "bali-drop-5": {
-      "name": "Bali drop 5",
+      "name": "Off Bali",
       "region": "Indonesia",
-      "lat": -8.93,
-      "lng": 115.54
+      "lat": -8.0,
+      "lng": 115.3,
+      "approx_km": 12
     }
   },
   "creatures": [

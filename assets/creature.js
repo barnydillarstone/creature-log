@@ -65,7 +65,7 @@
         <h2 class="visually-hidden">Sighting details</h2>
         <dl class="kv" style="grid-template-columns:90px 1fr;font-size:15px;gap:10px 12px;margin-top:52px">
           <dt>Episode</dt><dd>${e(c.episode ? c.episode.title : 'TBC')}</dd>
-          <dt>Site</dt><dd>${e(site ? site.name : 'TBC')}</dd>
+          <dt>Site</dt><dd>${e(site ? site.name + (site.approx_km ? ' (rough area)' : '') : 'TBC')}</dd>
           <dt>Depth</dt><dd>${e(CL.tbc(s.depth))}</dd>
           <dt>Date</dt><dd>${e(CL.tbc(s.date))}</dd>
           <dt>Method</dt><dd>${e(CL.tbc(s.method))}</dd>

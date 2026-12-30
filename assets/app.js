@@ -170,16 +170,19 @@
     ids.forEach((id) => {
       const s = sites[id];
       const here = pool().filter((c) => c.sighting && c.sighting.site === id);
+      const on = state.place === id;
+      // Rough area, not the exact spot
+      if (s.approx_km) L.circle([s.lat, s.lng], { radius: s.approx_km * 1000, color: on ? '#e0413a' : '#f5c842', weight: 2, dashArray: '6 6', fillOpacity: .12, interactive: false }).addTo(layer);
       const label = here.length === 1 ? (isLocked(here[0]) ? '???' : here[0].name) : `${s.name} · ${here.length}`;
       const icon = L.divIcon({ className: '', html: `<span class="pin${state.place === id ? ' on' : ''}"><i></i><b>${CL.esc(label)}</b></span>`, iconSize: null });
       L.marker([s.lat, s.lng], { icon, title: label, keyboard: true })
         .on('click', () => { state.place = state.place === id ? null : id; render(); })
         .addTo(layer);
     });
-    $('mapnote').textContent = ids.length ? 'Click a pin to filter the cards' : 'Sites are added as episodes come out';
+    $('mapnote').textContent = ids.length ? `Click a pin to filter the cards${ids.some((id) => sites[id].approx_km) ? '. Rough areas only' : ''}` : 'Sites are added as episodes come out';
     if (!drawPins.fitted && ids.length) {
       drawPins.fitted = true;
-      map.fitBounds(ids.map((id) => [sites[id].lat, sites[id].lng]), { padding: [60, 60], maxZoom: 10 });
+      map.fitBounds(ids.map((id) => [sites[id].lat, sites[id].lng]), { padding: [60, 60], maxZoom: 9 });
     }
   }
   $('clearplace').onclick = () => { state.place = null; render(); };
