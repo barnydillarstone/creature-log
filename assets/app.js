@@ -16,6 +16,8 @@
     if (!me.name) return;
     $('who').textContent = me.name;
     $('score').textContent = me.points;
+    $('standing').hidden = !me.standing;   // only sent once there are enough collectors to compare with
+    $('standing').textContent = me.standing ? `Top ${me.standing}% of collectors` : '';
     $('mine').textContent = `${found.filter((c) => me.owned.has(c.id)).length} of ${found.length} cards collected${['gold', 'shiny'].map((lv) => [lv, found.filter((c) => CL.level(me.sightings.get(c.id)) === lv).length]).filter(([, n]) => n).map(([lv, n]) => ` · ${n} ${lv}`).join('')}`;
   }
   paintMe();

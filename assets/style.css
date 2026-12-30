@@ -154,3 +154,5 @@ main.wrap-in { display: flex; flex-direction: column; gap: 16px; }
 .tip p { margin: 0; font-size: 16px; line-height: 1.5; }
 .tip .row { display: flex; gap: 10px; justify-content: flex-end; }
 @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+
+.standing { color: var(--yellow); }

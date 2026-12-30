@@ -49,7 +49,7 @@ const CL = (() => {
     try {
       const r = await LogAPI.myLog(s.token);
       if (r.status !== 'ok') { LogAPI.setSession(null); return { owned: new Set(), sightings: new Map(), signedIn: false }; }
-      return { owned: new Set(r.cards.map((x) => x.slug)), sightings: new Map(r.cards.map((x) => [x.slug, x.sightings || 1])), signedIn: true, name: `${r.adj} ${r.ani}`, points: r.cards.reduce((a, x) => a + (x.points || 0), 0) };
+      return { owned: new Set(r.cards.map((x) => x.slug)), sightings: new Map(r.cards.map((x) => [x.slug, x.sightings || 1])), signedIn: true, standing: r.standing || null, name: `${r.adj} ${r.ani}`, points: r.cards.reduce((a, x) => a + (x.points || 0), 0) };
     } catch (e) { return { owned: new Set(), sightings: new Map(), signedIn: true, offline: true }; }
   }
 
