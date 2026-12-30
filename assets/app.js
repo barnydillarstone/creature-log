@@ -16,7 +16,7 @@
     if (!me.name) return;
     $('who').textContent = me.name;
     $('score').textContent = me.points;
-    $('mine').textContent = `${found.filter((c) => me.owned.has(c.id)).length} of ${found.length} cards collected`;
+    $('mine').textContent = `${found.filter((c) => me.owned.has(c.id)).length} of ${found.length} cards collected${me.shiny.size ? ` · ${me.shiny.size} shiny` : ''}`;
   }
   paintMe();
   const sites = data.sites || {};
@@ -70,7 +70,7 @@
     const flipped = state.flipped.has(c.id);
     return `<div class="slot${flipped ? ' flipped' : ''}${c.id === fresh ? ' new' : ''}">
       <div class="flip"><div class="inner">
-        <div class="face" aria-hidden="${flipped}">${CL.front(c)}</div>
+        <div class="face" aria-hidden="${flipped}">${CL.front(c, me.shiny.has(c.id))}</div>
         <div class="face back" aria-hidden="${!flipped}">
           <div><div class="nm">${CL.esc(c.name)}</div><div class="sci">${CL.esc(c.scientific_name || 'Species TBC')}</div></div>
           <dl class="kv">
@@ -124,16 +124,17 @@
     try { r = await LogAPI.unlock(session.token, code); } catch (err) { say('bad', "Can't reach the creature log right now."); return; }
     const name = (slug) => (all.find((c) => c.id === slug) || {}).name || 'a creature';
     if (r.status === 'ok') {
-      say('ok', `New card: ${name(r.slug)}!`);
+      const c = all.find((x) => x.id === r.slug) || {};
+      say('ok', r.shiny ? `Shiny found: ${name(r.slug)}!` : `New card: ${name(r.slug)}!${c.shiny ? ' There is a shiny code hidden in its video too.' : ''}`);
       $('code').value = ''; $('code').blur();
       const now = await CL.collected();
-      if (now.name) me = now; else me.owned.add(r.slug);
+      if (now.name) me = now; else { me.owned.add(r.slug); if (r.shiny) me.shiny.add(r.slug); }
       fresh = r.slug;
       paintMe();
       state.tab = 'found'; $('reset').click();   // clear filters so the new card is on screen
       const el = document.querySelector('.slot.new');
       if (el) el.scrollIntoView({ block: 'center' });
-    } else if (r.status === 'already') say('ok', `You already have ${name(r.slug)}.`);
+    } else if (r.status === 'already') say('ok', `You already have ${r.shiny ? 'the shiny ' : ''}${name(r.slug)}.`);
     else if (r.status === 'locked') say('bad', 'Too many wrong codes. Try again in an hour.');
     else if (r.status === 'signed_out') { LogAPI.setSession(null); location.reload(); }
     else say('bad', "That code doesn't match any card. Check the video again.");

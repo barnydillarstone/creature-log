@@ -46,6 +46,7 @@
       "rarity": 62,
       "gbif": { "live": 74, "all": 752, "checked": "30 December 2026" },
       "card": "cards/cookiecutter-shark.png",
+      "shiny": true,
       "description": "A small shark, up to 56 cm long, found down to 3,700 m. It spends the day below 1,000 m and rises to the surface at night. Its glowing belly draws in whales, sharks and fish, and it bites round plugs out of them.",
       "facts": [
         {
@@ -87,6 +88,7 @@
       "rarity": 48,
       "gbif": { "live": 171, "all": 80731, "checked": "30 December 2026" },
       "card": "cards/bluntnose-sixgill-shark.png",
+      "shiny": true,
       "description": "The largest sixgill shark, confirmed to 4.8 m long. It lives from the surface down to about 2,500 m, usually at 180 to 1,100 m. It has six gill slits, one dorsal fin set far back and large green eyes.",
       "facts": [
         {
@@ -130,6 +132,7 @@
       "rarity": 92,
       "gbif": { "live": 0, "all": 74, "checked": "30 December 2026" },
       "card": "cards/whitefin-chimaera.png",
+      "shiny": true,
       "description": "A grey-silver chimaera, up to 91 cm long, caught at 370 to 520 m over the upper continental slope. It is named for the white edge on its first dorsal fin, and its dorsal spine is longer than the fin.",
       "facts": [
         {
@@ -171,6 +174,7 @@
       "rarity": 91,
       "gbif": { "live": 0, "all": 124, "checked": "30 December 2026" },
       "card": "cards/western-longnose-spurdog.png",
+      "shiny": true,
       "description": "A little-known deepwater dogfish of Western Australia, Indonesia and the Philippines, found at 300 to 510 m. It has similar blade-like teeth in both jaws. Unlike most spurdogs, it seems to live alone.",
       "facts": [
         {
@@ -212,6 +216,7 @@
       "rarity": 94,
       "gbif": { "live": 0, "all": 19, "checked": "30 December 2026" },
       "card": "cards/western-highfin-spurdog.png",
+      "shiny": true,
       "description": "A deepwater dogfish, up to 59 cm long, with a patchy range across Southeast Asia. It has an upright first dorsal fin with large spines. In Australia it is known from only two specimens.",
       "facts": [
         {

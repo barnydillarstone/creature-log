@@ -41,6 +41,10 @@ Locked 30 December 2026. Work it out with `python tools/cards/rarity.py <live> <
 
 The card shows a short name if the full one does not fit (e.g. LONGNOSE SPURDOG); the site uses the full name.
 
+### Shiny cards
+
+Every creature can have a shiny version, unlocked by a second code hidden on screen during its section of the video. `render_cards.py` makes `cards/shiny/<name>.webp` (animated) and `.png` (still). Set `"shiny": true` in `creatures.json`. Shinies are worth no extra points.
+
 ## Files
 
 - `index.html`, `assets/app.js`: the creature log. Score and code entry when signed in, sign-up when not, then map, filters and flip cards.

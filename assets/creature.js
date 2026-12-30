@@ -6,8 +6,10 @@
   const c = (data.creatures || []).find((x) => x.id === id);
   if (!c) { page.innerHTML = '<div class="empty">Creature not found. <a href="./">Back to the log</a></div>'; return; }
   const e = CL.esc;
+  let shiny = false;
   if (c.status === 'found') {
     const me = await CL.collected();
+    shiny = me.shiny.has(c.id);
     if (!me.owned.has(c.id)) {
       document.title = 'Locked card · BlackFish creature log';
       page.innerHTML = `<section class="hero">
@@ -46,7 +48,7 @@
   page.innerHTML = `
   <div style="display:flex;flex-direction:column;gap:40px">
     <section class="hero">
-      <div class="card"><div class="face">${CL.front(c)}</div></div>
+      <div class="card"><div class="face">${CL.front(c, shiny)}</div></div>
       <div class="info">
         <div><h1>${e(c.name)}</h1><div class="sciname">${e(c.scientific_name || 'Species to be confirmed')}</div></div>
         <div class="chips">

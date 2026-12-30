@@ -43,17 +43,22 @@ const CL = (() => {
 
   // Which cards this visitor has collected (empty if not signed in or offline).
   async function collected() {
-    if (typeof LogAPI === 'undefined') return { owned: new Set(), signedIn: false };
+    if (typeof LogAPI === 'undefined') return { owned: new Set(), shiny: new Set(), signedIn: false };
     const s = LogAPI.getSession();
-    if (!s || !s.token) return { owned: new Set(), signedIn: false };
+    if (!s || !s.token) return { owned: new Set(), shiny: new Set(), signedIn: false };
     try {
       const r = await LogAPI.myLog(s.token);
-      if (r.status !== 'ok') { LogAPI.setSession(null); return { owned: new Set(), signedIn: false }; }
-      return { owned: new Set(r.cards.map((x) => x.slug)), signedIn: true, name: `${r.adj} ${r.ani}`, points: r.cards.reduce((a, x) => a + (x.points || 0), 0) };
-    } catch (e) { return { owned: new Set(), signedIn: true, offline: true }; }
+      if (r.status !== 'ok') { LogAPI.setSession(null); return { owned: new Set(), shiny: new Set(), signedIn: false }; }
+      return { owned: new Set(r.cards.map((x) => x.slug)), shiny: new Set(r.cards.filter((x) => x.shiny).map((x) => x.slug)), signedIn: true, name: `${r.adj} ${r.ani}`, points: r.cards.reduce((a, x) => a + (x.points || 0), 0) };
+    } catch (e) { return { owned: new Set(), shiny: new Set(), signedIn: true, offline: true }; }
   }
 
-  function front(c) {
+  // shiny: the diver found the hidden code, so show the animated foil version (still if they prefer no motion)
+  function front(c, shiny = false) {
+    if (c.card && shiny) {
+      const f = c.card.replace('cards/', 'cards/shiny/').replace(/\.png$/, '');
+      return `<picture><source srcset="${esc(f)}.png" media="(prefers-reduced-motion: reduce)"><img src="${esc(f)}.webp" alt="Shiny creature log card: ${esc(c.name)}"></picture>`;
+    }
     if (c.card) return `<img src="${esc(c.card)}" alt="Creature log card: ${esc(c.name)}">`;
     const hit = c.status === 'hitlist';
     return `<div class="blank">

@@ -144,3 +144,5 @@ main.wrap-in { display: flex; flex-direction: column; gap: 16px; }
 @media (max-width: 860px) { .me { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .me .panel:last-child { grid-column: 1 / -1; } }
 #account { margin-left: auto; }
 @media (max-width: 600px) { #account { margin-left: 0; } .me { gap: 12px; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } .me .panel { padding: 14px; } .diver-name { font-size: 26px; } .score { font-size: 48px; } }
+
+.face picture { display: contents; }
