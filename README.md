@@ -43,7 +43,7 @@ The card shows a short name if the full one does not fit (e.g. LONGNOSE SPURDOG)
 
 ### Card levels
 
-A card's level is how many different videos the diver has found that creature in: 1 = normal, 2 = gold, 3 or more = shiny. Every video a creature appears in has its own code: shown on the card reveal the first time, hidden small on screen after that. Codes work in any order. Levels add no extra points. `render_cards.py` makes `cards/gold/` and `cards/shiny/`, each with an animated `.webp` and a still `.png`.
+A card's level is how many different videos the diver has found that creature in: 1 = normal, 2 = gold, 3 or more = shiny. Every video a creature appears in has its own code: shown on the card reveal the first time, hidden small on screen after that. Codes work in any order. Gold adds 20% of the rarity score and shiny another 50% (92 becomes 110, then 156). `render_cards.py` makes `cards/gold/` and `cards/shiny/`, each with an animated `.webp` and a still `.png`.
 
 ## Files
 

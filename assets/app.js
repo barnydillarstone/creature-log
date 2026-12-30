@@ -125,7 +125,8 @@
     const name = (slug) => (all.find((c) => c.id === slug) || {}).name || 'a creature';
     if (r.status === 'ok') {
       const n = r.sightings || 1;
-      say('ok', n === 1 ? `New card: ${name(r.slug)}!` : n === 2 ? `Second sighting! ${name(r.slug)} is now gold.` : n === 3 ? `Third sighting! ${name(r.slug)} is now shiny.` : `Sighting ${n} of ${name(r.slug)}!`);
+      const plus = r.gained ? ` +${r.gained} points.` : '';
+      say('ok', (n === 1 ? `New card: ${name(r.slug)}!` : n === 2 ? `Second sighting! ${name(r.slug)} is now gold.` : n === 3 ? `Third sighting! ${name(r.slug)} is now shiny.` : `Sighting ${n} of ${name(r.slug)}!`) + plus);
       $('code').value = ''; $('code').blur();
       const now = await CL.collected();
       if (now.name) me = now; else { me.owned.add(r.slug); me.sightings.set(r.slug, n); }
@@ -216,8 +217,8 @@
   // First visit after signing up (no cards yet): three quick tips, once per device.
   const TIPS = [
     ['codebox', 'Found a code in a video? Type it in here and press Unlock.'],
-    ['grid', 'Every ??? is a creature to find. Each code unlocks its card and adds to your score.'],
-    ['grid', 'Seen one before? Later videos hide a new code. The second one turns your card gold, and the third turns it shiny!'],
+    ['grid', 'Every ??? is a creature to find. Its code unlocks the card and adds its rarity to your score.'],
+    ['grid', 'Seen one before? Later videos hide a new code. The second one turns your card gold, the third turns it shiny, and both earn extra points!'],
   ];
   const seen = { get: () => { try { return localStorage.getItem('blackfish-tips'); } catch (e) { return '1'; } }, set: () => { try { localStorage.setItem('blackfish-tips', '1'); } catch (e) {} } };
   function tips() {
